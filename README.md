@@ -4,6 +4,11 @@
 This repository is responsible as being a source to contain all specification docs for Mufi-Lang's roadmap. The repo contains a 
 `template.typ` which will be used to have a consistent professional format for all documents. 
 
+## Requirements 
+
+- [Typst v0.15.0](https://typst.app) 
+- [Inter Font](https://fonts.google.com/specimen/Inter)
+
 
 ## How to Use
 
