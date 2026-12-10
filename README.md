@@ -6,6 +6,12 @@ Technical specifications for Mufi-Lang.
 
 | ID | Specification | Version | Status |
 | --- | --- | --- | --- |
+| MUFI-LANG-001 | [Mufi Values and Operations](specs/language/MUFI-LANG-001-values-and-operations.typ) | 0.1.0 | Draft |
+| MUFI-LANG-002 | [Bindings, Scope, and Closures](specs/language/MUFI-LANG-002-bindings-scope-and-closures.typ) | 0.1.0 | Draft |
+| MUFI-LANG-003 | [Functions and Control Flow](specs/language/MUFI-LANG-003-functions-and-control-flow.typ) | 0.1.0 | Draft |
+| MUFI-LANG-004 | [Lexical Structure and Grammar](specs/language/MUFI-LANG-004-lexical-structure-and-grammar.typ) | 0.1.0 | Draft |
+| MUFI-LANG-005 | [Collections and Numerical Types](specs/language/MUFI-LANG-005-collections-and-numerical-types.typ) | 0.1.0 | Draft |
+| MUFI-LANG-006 | [Modules and Imports](specs/language/MUFI-LANG-006-modules-and-imports.typ) | 0.1.0 | Draft |
 | MUFI-VM-001 | [Mufi Bytecode](specs/vm/MUFI-VM-001-bytecode/main.typ) | 0.1.0 | Draft |
 
 <!-- spec-index:end -->
@@ -16,7 +22,7 @@ Technical specifications for Mufi-Lang.
 - `src/template.typ` provides the shared document layout and helpers for opcode entries, bit fields, execution traces, stacks, bytecode listings, and SVG figures.
 - `src/diagrams.typ` provides the shared Mermaid style and rendering helpers.
 - `examples/template-demo.typ` shows the basic template setup.
-- `src/spec.css` provides the shared stylesheet for HTML exports.
+- `src/spec.css` provides the shared stylesheet for HTML exports. The site uses the [official Mufi favicon](https://branding.mufi-lang.org/assets/favicon.ico).
 - `scripts/build_specs.py` updates the index and builds the static site.
 - `out/` holds generated PDFs, HTML previews, and the site.
 

@@ -105,17 +105,28 @@ def render_homepage(specs, output):
             f'<div class="spec-actions">{" ".join(links)}</div>'
             if links else '<p class="spec-details">No exports available.</p>'
         )
-        entries.append(f"""<li class="spec-listing">
-          <p class="spec-id">{spec.id}</p>
-          <h2>{heading}</h2>
-          {subtitle}
-          <p class="spec-details">{details}</p>
+        category = escape(spec.category)
+        search_text = escape(" ".join((spec.id, spec.title, spec.subtitle, spec.category, spec.status)))
+        entries.append(f"""<li class="spec-listing" data-category="{category}" data-search="{search_text}">
+          <div>
+            <p class="spec-id">{spec.id}</p>
+            <h2>{heading}</h2>
+            {subtitle}
+            <p class="spec-details">{details}</p>
+          </div>
           {actions}
         </li>""")
     template = Template((ROOT / "src/index.html").read_text(encoding="utf-8"))
     stylesheet = (ROOT / "src/spec.css").read_text(encoding="utf-8")
     logo = b64encode((ROOT / "src/assets/logo-light.svg").read_bytes()).decode("ascii")
-    return template.substitute(specs="\n".join(entries), stylesheet=stylesheet, logo=logo)
+    categories = sorted({spec.category for spec in specs}, key=str.casefold)
+    options = "\n".join(
+        f'<option value="{escape(category)}">{escape(category)}</option>'
+        for category in categories if category
+    )
+    return template.substitute(
+        specs="\n".join(entries), categories=options, stylesheet=stylesheet, logo=logo,
+    )
 
 
 def main():
@@ -145,6 +156,7 @@ def main():
                             ],
                             cwd=ROOT, check=True,
                         )
+            shutil.copyfile(ROOT / "src/assets/favicon.ico", output / "favicon.ico")
             homepage = output / "index.html"
             homepage.write_text(render_homepage(specs, output), encoding="utf-8")
             print(f"Homepage: {homepage}")

@@ -4,46 +4,176 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mufi Specifications</title>
+  <link rel="icon" href="favicon.ico">
   <style>
 $stylesheet
-    .home-title { margin-block: 2.5rem 0.5rem; }
-    .home-intro { margin-block: 0 2rem; color: var(--muted); }
-    .spec-list { margin: 0; padding: 0; list-style: none; }
-    .spec-listing { padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid var(--border); }
-    .spec-listing + .spec-listing { margin-block-start: 1rem; }
-    .spec-listing h2 { margin: 0.25rem 0; }
-    .spec-listing h2 a { text-decoration: none; }
-    .spec-listing h2 a:hover { text-decoration: underline; }
-    .spec-listing p { margin-block: 0; }
-    .spec-id, .spec-listing .spec-details {
-      color: var(--muted);
-      font: 0.875rem/1.5 var(--sans);
+    body {
+      max-inline-size: 64rem;
+      padding-block-start: 1.75rem;
+      font-family: var(--sans);
     }
-    .spec-listing .spec-details { margin-block-start: 0.6rem; }
-    .spec-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block-start: 1.25rem; }
+
+    .home-header {
+      padding-block-end: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-header img { display: block; inline-size: 7rem; block-size: auto; }
+    .home-title { margin-block: clamp(2rem, 6vw, 4rem) 0.65rem; letter-spacing: -0.035em; }
+    .home-intro { margin-block: 0 2rem; color: var(--muted); }
+
+    .spec-filters:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.42fr);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--panel);
+    }
+
+    .spec-search-field { position: relative; min-inline-size: 0; }
+    .spec-search-field::before, .spec-search-field::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+    .spec-search-field::before {
+      inset-inline-start: 1rem;
+      inset-block-start: 0.99rem;
+      inline-size: 0.64rem;
+      block-size: 0.64rem;
+      border: 1.5px solid var(--muted);
+      border-radius: 50%;
+    }
+    .spec-search-field::after {
+      inset-inline-start: 1.67rem;
+      inset-block-start: 1.72rem;
+      inline-size: 0.35rem;
+      border-top: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+    }
+    .spec-filters input, .spec-filters select {
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: 3rem;
+      border: 0;
+      border-radius: 0.45rem;
+      background: transparent;
+      color: var(--graphite);
+      font: inherit;
+    }
+    .spec-filters input { padding: 0.6rem 0.85rem 0.6rem 2.5rem; }
+    .spec-filters select {
+      padding: 0.6rem 0.85rem;
+      border-inline-start: 1px solid var(--border);
+      border-radius: 0 0.45rem 0.45rem 0;
+      font-size: 0.875rem;
+    }
+    .spec-filters :focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; }
+    .spec-results { margin-block: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+
+    .spec-list { margin: 0; padding: 0; list-style: none; }
+    .spec-listing:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.85rem 1.5rem;
+      padding-block: 1.3rem;
+      border-top: 1px solid var(--border);
+    }
+    .spec-list { border-bottom: 1px solid var(--border); }
+    .spec-listing h2 {
+      margin: 0.25rem 0;
+      color: var(--graphite);
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
+      letter-spacing: -0.015em;
+    }
+    .spec-listing h2 a { color: inherit; text-decoration: none; }
+    .spec-listing h2 a:hover { color: var(--forest); text-decoration: underline; }
+    .spec-listing p { margin-block: 0; }
+    .spec-id, .spec-details { color: var(--muted); font-size: 0.875rem; }
+    .spec-id {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: var(--forest);
+    }
+    .spec-listing .spec-details { margin-block-start: 0.33rem; }
+    .spec-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .spec-actions a {
-      padding: 0.5rem 0.8rem;
-      border: 1px solid var(--forest);
-      border-radius: 0.25rem;
-      font: 600 0.875rem/1.5 var(--sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.5rem;
+      min-inline-size: 2.75rem;
+      padding-inline: 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 0.35rem;
+      font-size: 0.875rem;
+      font-weight: 600;
       text-decoration: none;
     }
-    .spec-actions a:first-child { background: var(--forest); color: white; }
-    .spec-actions a:hover { text-decoration: underline; }
+    .spec-actions a:hover { border-color: var(--forest); background: var(--tint); }
+
+    @media (max-width: 38rem) {
+      .spec-filters:not([hidden]), .spec-listing:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+      .spec-filters select {
+        border-inline-start: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0 0 0.45rem 0.45rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="spec-cover">
-    <div class="spec-masthead">
-      <img src="data:image/svg+xml;base64,$logo" alt="Mufi-Lang" width="132" height="40">
-    </div>
-    <h1 class="home-title">Mufi Specifications</h1>
+  <header class="home-header">
+    <img src="data:image/svg+xml;base64,$logo" alt="Mufi-Lang">
   </header>
-  <main aria-label="Specification index">
-    <p class="home-intro">Technical specifications for Mufi-Lang.</p>
+  <main>
+    <h1 class="home-title">Specifications</h1>
+    <p class="home-intro">Language and virtual machine reference for Mufi-Lang.</p>
+    <div class="spec-filters" id="spec-filters" role="search" aria-label="Find specifications" hidden>
+      <div class="spec-search-field">
+        <input id="spec-search" type="search" aria-label="Search specifications" placeholder="Search specifications">
+      </div>
+      <select id="spec-category" aria-label="Filter by category">
+        <option value="">All categories</option>
+$categories
+      </select>
+    </div>
+    <p id="spec-results" class="spec-results" role="status" hidden></p>
     <ul class="spec-list">
 $specs
     </ul>
   </main>
+  <script>
+    const filters = document.getElementById("spec-filters");
+    const search = document.getElementById("spec-search");
+    const category = document.getElementById("spec-category");
+    const results = document.getElementById("spec-results");
+    const specs = Array.from(document.querySelectorAll(".spec-listing"), card => ({
+      card,
+      category: card.dataset.category,
+      searchText: card.dataset.search.toLowerCase(),
+    }));
+
+    function applyFilters() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const selectedCategory = category.value;
+      let visible = 0;
+      for (const spec of specs) {
+        const matchesCategory = !selectedCategory || spec.category === selectedCategory;
+        const matchesSearch = terms.every(term => spec.searchText.includes(term));
+        spec.card.hidden = !(matchesCategory && matchesSearch);
+        if (!spec.card.hidden) visible += 1;
+      }
+      results.textContent = visible === 0
+        ? "No specifications match your search."
+        : "Showing " + visible + " of " + specs.length + " specifications.";
+    }
+
+    search.addEventListener("input", applyFilters);
+    category.addEventListener("change", applyFilters);
+    filters.hidden = false;
+    results.hidden = false;
+    applyFilters();
+  </script>
 </body>
 </html>

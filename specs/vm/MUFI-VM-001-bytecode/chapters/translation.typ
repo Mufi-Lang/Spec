@@ -164,8 +164,8 @@ The first successful test jumps over the increment. The body then loops backward
 
 == Foreach iteration
 ```text
-foreach (item in collection) {
-    print(item);
+foreach (entry in collection) {
+    print(entry);
 }
 ```
 The inspected compiler evaluates collection once and retains it in a synthetic local C. It initializes a synthetic index I to zero and an item slot V to nil. The body is entered only if I is less than the current collection length.
@@ -305,7 +305,7 @@ The handler consumes three values and pushes one vector. It uses the original st
 For dictionary construction, HASH_TABLE pushes an empty table. Each key and value is evaluated and ADD_ENTRY consumes the pair while preserving the table. PAIR constructs a pair object from key and value. Collection-specific indexing and numeric conversion policies should be tested before treating this chapter as a full type-system specification.
 
 == Modules and imports
-Module and file import instructions encode name or path constants. Aliased import instructions add a second constant index for the alias; specific imports add a requested member constant. For example `import "file.mufi" as helpers;` is represented by the file-as instruction with path and alias indices. FROM_IMPORT_FILE selects a public member of a source file. These handlers alter the global or module environment, rather than simply pushing a module operand. GET_MODULE_MEMBER reads an encoded name and replaces the module receiver with the resolved value. Visibility is enforced through the public-global metadata maintained by definition and import handlers.
+Module and file import instructions encode name or path constants. Aliased import instructions add a second constant index for the alias; specific imports add a requested member constant. For `import "file.mufi" as helpers;`, the compiler emits `OP_IMPORT_FILE`, discards the file result, and emits `OP_IMPORT_FILE_AS` with the path and alias indices. The alias handler copies newly introduced globals without a public-name check. `OP_FROM_IMPORT_FILE` does check that a requested new global is public. `OP_IMPORT_SPECIFIC` loads the named module and currently ignores the requested member. `OP_GET_MODULE_MEMBER` reads an encoded name and replaces the module receiver with the resolved value. See MUFI-LANG-006 for source-level visibility and initialization.
 
 == Optimized equivalents
 A compact local instruction can replace a generic two-byte access for slots 0–3. Two consecutive local loads may be represented by GET_LOCAL_LOCAL with two explicit operands; this changes four bytes into three and two dispatches into one. For a local assignment such as `r6 = r4 + r5;`, an illustrative register-based replacement is:

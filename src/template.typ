@@ -237,13 +237,20 @@
         #html.elem("meta", attrs: (charset: "utf-8"))
         #html.elem("meta", attrs: (name: "viewport", content: "width=device-width, initial-scale=1"))
         #html.elem("title", title)
+        #html.elem("link", attrs: (rel: "icon", href: "favicon.ico"))
         #html.elem("style", read("spec.css"))
       ]
       #html.elem("body")[
         #html.elem("header", attrs: (class: "spec-cover"))[
           #html.elem("div", attrs: (class: "spec-masthead"))[
-            #image("assets/logo-light.svg", alt: "Mufi-Lang")
+            #html.elem("a", attrs: (class: "spec-home-logo", href: "index.html", "aria-label": "Mufi-Lang specifications homepage"))[
+              #image("assets/logo-light.svg", alt: "Mufi-Lang")
+            ]
             #html.elem("span", document-type)
+          ]
+          #html.elem("a", attrs: (class: "spec-back-link", href: "index.html"))[
+            #html.elem("span", attrs: ("aria-hidden": "true"))[←]
+            Go back
           ]
           #html.elem("p", attrs: (class: "spec-category"), category)
           #html.elem("h1", title)

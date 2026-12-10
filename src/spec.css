@@ -43,6 +43,26 @@ a { color: var(--forest); }
 
 .spec-masthead img { inline-size: 8.25rem; block-size: auto; }
 
+.spec-home-logo { display: inline-flex; }
+
+.spec-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-block-size: 2.5rem;
+  margin-block-start: 0.85rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.spec-back-link:hover { border-color: var(--forest); background: var(--tint); }
+
+.spec-back-link + .spec-category { margin-block-start: 1rem; }
+
 .spec-category {
   margin-block: 1.75rem 0.4rem;
   color: var(--forest);
