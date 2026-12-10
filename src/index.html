@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mufi Specifications</title>
+  <style>
+$stylesheet
+    .home-title { margin-block: 2.5rem 0.5rem; }
+    .home-intro { margin-block: 0 2rem; color: var(--muted); }
+    .spec-list { margin: 0; padding: 0; list-style: none; }
+    .spec-listing { padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid var(--border); }
+    .spec-listing + .spec-listing { margin-block-start: 1rem; }
+    .spec-listing h2 { margin: 0.25rem 0; }
+    .spec-listing h2 a { text-decoration: none; }
+    .spec-listing h2 a:hover { text-decoration: underline; }
+    .spec-listing p { margin-block: 0; }
+    .spec-id, .spec-listing .spec-details {
+      color: var(--muted);
+      font: 0.875rem/1.5 var(--sans);
+    }
+    .spec-listing .spec-details { margin-block-start: 0.6rem; }
+    .spec-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block-start: 1.25rem; }
+    .spec-actions a {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--forest);
+      border-radius: 0.25rem;
+      font: 600 0.875rem/1.5 var(--sans);
+      text-decoration: none;
+    }
+    .spec-actions a:first-child { background: var(--forest); color: white; }
+    .spec-actions a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="spec-cover">
+    <div class="spec-masthead">
+      <img src="data:image/svg+xml;base64,$logo" alt="Mufi-Lang" width="132" height="40">
+    </div>
+    <h1 class="home-title">Mufi Specifications</h1>
+  </header>
+  <main aria-label="Specification index">
+    <p class="home-intro">Technical specifications for Mufi-Lang.</p>
+    <ul class="spec-list">
+$specs
+    </ul>
+  </main>
+</body>
+</html>

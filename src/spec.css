@@ -1,0 +1,154 @@
+:root {
+  --forest: #216c59;
+  --graphite: #141a1d;
+  --muted: #647079;
+  --border: #d8e0df;
+  --tint: #e1f0e9;
+  --panel: #f7f8fa;
+  --sans: Inter, system-ui, sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  max-inline-size: 55rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  background: white;
+  color: var(--graphite);
+  font: 1rem/1.6 "Libertinus Serif", Georgia, serif;
+}
+
+h1, h2, h3, h4, nav, .spec-cover {
+  font-family: var(--sans);
+}
+
+h1, h2, h3, h4 { line-height: 1.25; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
+h2 { margin-block-start: 2rem; color: var(--forest); }
+h3 { margin-block-start: 1.5rem; }
+a { color: var(--forest); }
+
+.spec-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-block-end: 0.65rem;
+  border-bottom: 2px solid var(--forest);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.spec-masthead img { inline-size: 8.25rem; block-size: auto; }
+
+.spec-category {
+  margin-block: 1.75rem 0.4rem;
+  color: var(--forest);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.spec-subtitle { margin: 0.35rem 0 0; color: var(--muted); }
+
+.spec-metadata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.8rem 1.5rem;
+  margin-block: 1.4rem 0;
+  padding-block-end: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-metadata dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.spec-metadata dd {
+  margin: 5pt 0 0;
+  font-size: 0.9rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+nav > :first-child { margin-block-start: 0; }
+
+table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-block: 0.8rem;
+  font-size: 0.925rem;
+}
+
+th, td { border: 1px solid var(--border); padding: 0.35rem 0.6rem; text-align: start; }
+th { background: var(--tint); }
+tbody tr:nth-child(even) { background: var(--panel); }
+
+code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--panel); }
+figure { margin: 1.5rem 0; text-align: center; }
+figure img { max-inline-size: 100%; block-size: auto; }
+figcaption { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 32rem) {
+  .spec-metadata { grid-template-columns: minmax(0, 1fr); }
+}
+
+.spec-stack-transition {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.5fr) 1fr;
+  align-items: center;
+  gap: 0.65rem;
+  max-inline-size: 26rem;
+  margin: 1.25rem auto;
+  text-align: center;
+}
+
+.spec-stack-transition ul { margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.spec-stack-transition li { border: 1px solid var(--forest); background: var(--tint); }
+.spec-stack-transition li + li { margin-block-start: 0.15rem; }
+.spec-stack-transition code { overflow-wrap: anywhere; }
+
+/* Typst exports table content to HTML. These rules restore the paged fills. */
+table tr:first-child:has(> td:nth-child(2) > strong) > td {
+  background: var(--tint);
+}
+
+.spec-opcode, .spec-encoding { overflow-x: auto; }
+.spec-opcode table, .spec-encoding table { display: table; inline-size: 100%; }
+.spec-opcode table { table-layout: fixed; }
+.spec-opcode td:first-child { inline-size: 28.57%; background: var(--panel); }
+.spec-opcode td:nth-child(2) { background: white; overflow-wrap: anywhere; }
+
+.spec-encoding table { margin-block-end: 0; }
+.spec-encoding td { text-align: center; }
+.spec-encoding tr:nth-child(2) > td { background: var(--panel); }
+.spec-encoding tr:nth-child(2) > td:first-child { background: var(--tint); }
+.spec-encoding tr:first-child > td, .spec-encoding tr:last-child > td {
+  border: 0;
+  background: white;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.spec-encoding-total {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.spec-entry-label { color: var(--forest); font-weight: 700; }

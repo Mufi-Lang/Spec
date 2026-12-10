@@ -1,41 +1,51 @@
-# Mufi Specifications 
----
+# Mufi Specifications
 
-This repository is responsible as being a source to contain all specification docs for Mufi-Lang's roadmap. The repo contains a 
-`template.typ` which will be used to have a consistent professional format for all documents. 
+Technical specifications for Mufi-Lang.
 
-## Requirements 
+<!-- spec-index:start -->
 
-- [Typst v0.15.0](https://typst.app) 
-- [Inter Font](https://fonts.google.com/specimen/Inter)
+| ID | Specification | Version | Status |
+| --- | --- | --- | --- |
+| MUFI-VM-001 | [Mufi Bytecode](specs/vm/MUFI-VM-001-bytecode/main.typ) | 0.1.0 | Draft |
 
+<!-- spec-index:end -->
 
-## How to Use
+## Repository layout
 
-In order to use `template.typ` you will want to use the following as an example: 
+- `specs/` groups specifications by subject. Each multi-file specification keeps its chapters, data, and figures in its own directory.
+- `src/template.typ` provides the shared document layout and helpers for opcode entries, bit fields, execution traces, stacks, bytecode listings, and SVG figures.
+- `src/diagrams.typ` provides the shared Mermaid style and rendering helpers.
+- `examples/template-demo.typ` shows the basic template setup.
+- `src/spec.css` provides the shared stylesheet for HTML exports.
+- `scripts/build_specs.py` updates the index and builds the static site.
+- `out/` holds generated PDFs, HTML previews, and the site.
 
-```typ 
-#import "template.typ": mufi-doc
+## Build
 
-#show: mufi-doc.with(
-  title: "test",
-  subtitle: "subtitle",
-  author: "Name",
-  version: "0.1.0",
-  status: "Draft",
-  document-id: "MUFI-VM-001",
-  category: "Virtual Machine Architecture",
-  abstract: [
-    This document describes something
-  ],
-)
+Use Typst 0.15.0 or newer. Run these commands from the repository root. The font path loads the bundled Inter font. The bytecode spec uses `@preview/merman:0.6.0`, which requires network access on the first build or an existing package cache.
+
+```sh
+mkdir -p out
+typst compile --root . --font-path src/assets specs/vm/MUFI-VM-001-bytecode/main.typ out/MUFI-VM-001.pdf
+typst compile --root . --font-path src/assets examples/template-demo.typ out/template-demo.pdf
 ```
 
-For example to compile `src/test.typ`, we would run the following command: 
+To refresh the README index and generate a homepage that links to existing HTML and PDF exports, run:
 
-```bash
-$ typst compile src/test.typ out/test.pdf
+```sh
+python3 scripts/build_specs.py
 ```
 
+Open `out/index.html` locally, or serve `out/` with a static web server. The homepage links to files named after the document ID, such as `out/MUFI-VM-001.html` and `out/MUFI-VM-001.pdf`. Run the script again when you add an export. This command creates the homepage without compiling or copying the export files. Use `--index-only` to refresh just the README table. The script discovers `main.typ` and `MUFI-*.typ` entry points under `specs/` and reads each title, ID, version, and status from its `mufi-doc` settings.
 
-Everything in this repo is licensed under CC-BY-SA 4.0.
+To build the HTML preview with Typst's experimental HTML exporter, run the command below. The stylesheet and figures are embedded in the output file.
+
+```sh
+typst compile --features html --root . --font-path src/assets specs/vm/MUFI-VM-001-bytecode/main.typ out/MUFI-VM-001.html
+```
+
+## GitHub Pages
+
+In the GitHub repository, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The Pages workflow runs on pushes to `main` and can also be run manually from the Actions tab. It uses `python3 scripts/build_specs.py --export` with a clean output directory to build and publish the homepage, HTML specs, and PDFs. To build the same files locally, run that command with the default output directory.
+
+The shared template and brand artwork are licensed under CC BY-SA 4.0. The imported bytecode specification's license is pending confirmation.

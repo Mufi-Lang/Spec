@@ -1,4 +1,4 @@
-#import "template.typ": mufi-doc
+#import "../src/template.typ": mufi-doc
 
 #show: mufi-doc.with(
   title: "test",
