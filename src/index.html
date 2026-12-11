@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mufi Specifications</title>
   <link rel="icon" href="favicon.ico">
+  <script>$theme_script</script>
   <style>
 $stylesheet
     body {
@@ -14,11 +15,15 @@ $stylesheet
     }
 
     .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       padding-block-end: 0.85rem;
       border-bottom: 1px solid var(--border);
     }
 
-    .home-header img { display: block; inline-size: 7rem; block-size: auto; }
+    .home-header img { inline-size: 7rem; block-size: auto; }
     .home-title { margin-block: clamp(2rem, 6vw, 4rem) 0.65rem; letter-spacing: -0.035em; }
     .home-intro { margin-block: 0 2rem; color: var(--muted); }
 
@@ -124,7 +129,11 @@ $stylesheet
 </head>
 <body>
   <header class="home-header">
-    <img src="data:image/svg+xml;base64,$logo" alt="Mufi-Lang">
+    <div>
+      <img class="brand-light" src="data:image/svg+xml;base64,$logo" alt="Mufi-Lang">
+      <img class="brand-dark" src="data:image/svg+xml;base64,$dark_logo" alt="Mufi-Lang">
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden><span aria-hidden="true"></span></button>
   </header>
   <main>
     <h1 class="home-title">Specifications</h1>

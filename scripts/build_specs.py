@@ -119,6 +119,8 @@ def render_homepage(specs, output):
     template = Template((ROOT / "src/index.html").read_text(encoding="utf-8"))
     stylesheet = (ROOT / "src/spec.css").read_text(encoding="utf-8")
     logo = b64encode((ROOT / "src/assets/logo-light.svg").read_bytes()).decode("ascii")
+    dark_logo = b64encode((ROOT / "src/assets/logo-dark.svg").read_bytes()).decode("ascii")
+    theme_script = (ROOT / "src/theme.js").read_text(encoding="utf-8")
     categories = sorted({spec.category for spec in specs}, key=str.casefold)
     options = "\n".join(
         f'<option value="{escape(category)}">{escape(category)}</option>'
@@ -126,6 +128,7 @@ def render_homepage(specs, output):
     )
     return template.substitute(
         specs="\n".join(entries), categories=options, stylesheet=stylesheet, logo=logo,
+        dark_logo=dark_logo, theme_script=theme_script,
     )
 
 

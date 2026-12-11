@@ -1,0 +1,176 @@
+{
+  "time": [
+    {
+      "name": "now",
+      "signature": "now() -> Int",
+      "description": "Get current Unix timestamp in seconds",
+      "examples": []
+    },
+    {
+      "name": "now_ns",
+      "signature": "now_ns() -> Double",
+      "description": "Get current timestamp in nanoseconds",
+      "examples": []
+    },
+    {
+      "name": "now_ms",
+      "signature": "now_ms() -> Double",
+      "description": "Get current timestamp in milliseconds",
+      "examples": []
+    },
+    {
+      "name": "now_us",
+      "signature": "now_us() -> Double",
+      "description": "Get current timestamp in microseconds",
+      "examples": []
+    },
+    {
+      "name": "sleep",
+      "signature": "sleep(value: Number) -> Nil",
+      "description": "Sleep for specified number of seconds",
+      "examples": []
+    },
+    {
+      "name": "sleep_ms",
+      "signature": "sleep_ms(value: Number) -> Nil",
+      "description": "Sleep for specified number of milliseconds",
+      "examples": []
+    },
+    {
+      "name": "sleep_us",
+      "signature": "sleep_us(value: Number) -> Nil",
+      "description": "Sleep for specified number of microseconds",
+      "examples": []
+    },
+    {
+      "name": "time_diff",
+      "signature": "time_diff(start: Number, end: Number) -> Double",
+      "description": "Calculate the difference between two timestamps",
+      "examples": []
+    }
+  ],
+  "filesystem": [
+    {
+      "name": "create_file",
+      "signature": "create_file(path: String) -> Bool",
+      "description": "Create a new file at the specified path",
+      "examples": []
+    },
+    {
+      "name": "write_file",
+      "signature": "write_file(path: String, data: String) -> Bool",
+      "description": "Write data to a file at the specified path",
+      "examples": []
+    },
+    {
+      "name": "read_file",
+      "signature": "read_file(path: String) -> String",
+      "description": "Read the contents of a file as a string",
+      "examples": []
+    },
+    {
+      "name": "delete_file",
+      "signature": "delete_file(path: String) -> Bool",
+      "description": "Delete a file at the specified path",
+      "examples": []
+    },
+    {
+      "name": "create_dir",
+      "signature": "create_dir(path: String) -> Bool",
+      "description": "Create a new directory at the specified path",
+      "examples": []
+    },
+    {
+      "name": "delete_dir",
+      "signature": "delete_dir(path: String) -> Bool",
+      "description": "Delete an empty directory at the specified path",
+      "examples": []
+    },
+    {
+      "name": "file_exists",
+      "signature": "file_exists(path: String) -> Bool",
+      "description": "Check if a file exists at the specified path",
+      "examples": []
+    },
+    {
+      "name": "dir_exists",
+      "signature": "dir_exists(path: String) -> Bool",
+      "description": "Check if a directory exists at the specified path",
+      "examples": []
+    },
+    {
+      "name": "file_size",
+      "signature": "file_size(path: String) -> Int",
+      "description": "Get the size of a file in bytes",
+      "examples": []
+    },
+    {
+      "name": "copy_file",
+      "signature": "copy_file(source: String, destination: String) -> Bool",
+      "description": "Copy a file from source to destination path",
+      "examples": []
+    }
+  ],
+  "network": [
+    {
+      "name": "http_get",
+      "signature": "http_get(url: String) -> String",
+      "description": "Send an HTTP GET request to the specified URL",
+      "examples": []
+    },
+    {
+      "name": "http_post",
+      "signature": "http_post(url: String, data: String) -> String",
+      "description": "Send an HTTP POST request with data to the specified URL",
+      "examples": []
+    },
+    {
+      "name": "http_put",
+      "signature": "http_put(url: String, data: String) -> String",
+      "description": "Send an HTTP PUT request with data to the specified URL",
+      "examples": []
+    },
+    {
+      "name": "http_delete",
+      "signature": "http_delete(url: String) -> String",
+      "description": "Send an HTTP DELETE request to the specified URL",
+      "examples": []
+    },
+    {
+      "name": "set_content_type",
+      "signature": "set_content_type(content_type: String) -> Object",
+      "description": "Set the content type for HTTP requests (returns available types)",
+      "examples": []
+    },
+    {
+      "name": "set_auth",
+      "signature": "set_auth(token: String) -> Bool",
+      "description": "Set authentication token for HTTP requests",
+      "examples": []
+    },
+    {
+      "name": "parse_url",
+      "signature": "parse_url(url: String) -> Object",
+      "description": "Parse a URL into its components (scheme, host, path, etc.)",
+      "examples": []
+    },
+    {
+      "name": "url_encode",
+      "signature": "url_encode(value: String) -> String",
+      "description": "URL-encode a string (percent encoding for safe transmission)",
+      "examples": []
+    },
+    {
+      "name": "url_decode",
+      "signature": "url_decode(value: String) -> String",
+      "description": "URL-decode a percent-encoded string",
+      "examples": []
+    },
+    {
+      "name": "open_url",
+      "signature": "open_url(url: String) -> Bool",
+      "description": "Open a URL in the default system browser",
+      "examples": []
+    }
+  ]
+}

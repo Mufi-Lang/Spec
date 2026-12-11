@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+  --surface: #fff;
   --forest: #216c59;
   --graphite: #141a1d;
   --muted: #647079;
@@ -8,12 +10,51 @@
   --sans: Inter, system-ui, sans-serif;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #141a1d;
+  --forest: #83d9b6;
+  --graphite: #e7efed;
+  --muted: #aebdbb;
+  --border: #43514f;
+  --tint: #233c34;
+  --panel: #1b2327;
+}
+
+html { background: var(--surface); }
+
+.theme-toggle {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--graphite);
+  font: 1.2rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.theme-toggle span::before { content: "☾"; }
+.theme-toggle[aria-pressed="true"] span::before { content: "☀︎"; }
+
+.theme-toggle:hover, .theme-toggle[aria-pressed="true"] {
+  border-color: var(--forest);
+  background: var(--tint);
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+
+.brand-dark, [data-theme="dark"] .brand-light { display: none; }
+[data-theme="dark"] .brand-dark { display: block; }
+[data-theme="dark"] figure img { background: #fff; }
+[data-theme="dark"] pre code span { color: inherit !important; }
+
 body {
   box-sizing: border-box;
   max-inline-size: 55rem;
   margin: 0 auto;
   padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
-  background: white;
+  background: var(--surface);
   color: var(--graphite);
   font: 1rem/1.6 "Libertinus Serif", Georgia, serif;
 }
@@ -151,7 +192,7 @@ table tr:first-child:has(> td:nth-child(2) > strong) > td {
 .spec-opcode table, .spec-encoding table { display: table; inline-size: 100%; }
 .spec-opcode table { table-layout: fixed; }
 .spec-opcode td:first-child { inline-size: 28.57%; background: var(--panel); }
-.spec-opcode td:nth-child(2) { background: white; overflow-wrap: anywhere; }
+.spec-opcode td:nth-child(2) { background: var(--surface); overflow-wrap: anywhere; }
 
 .spec-encoding table { margin-block-end: 0; }
 .spec-encoding td { text-align: center; }
@@ -159,7 +200,7 @@ table tr:first-child:has(> td:nth-child(2) > strong) > td {
 .spec-encoding tr:nth-child(2) > td:first-child { background: var(--tint); }
 .spec-encoding tr:first-child > td, .spec-encoding tr:last-child > td {
   border: 0;
-  background: white;
+  background: var(--surface);
   color: var(--muted);
   font-size: 0.82rem;
 }

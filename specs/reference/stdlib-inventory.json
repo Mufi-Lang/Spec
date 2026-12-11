@@ -1,0 +1,1961 @@
+{
+  "version": "MufiZ v0.11.0 (Dusk Release)",
+  "modules": {
+    "core": [
+      {
+        "name": "clear",
+        "signature": "clear(name1: String?, name2: String?, name3: String?) -> Nil",
+        "description": "Clear global variables",
+        "examples": [
+          "clear()",
+          "clear(\"x\")",
+          "clear(\"x\", \"y\")"
+        ]
+      },
+      {
+        "name": "what_is",
+        "signature": "what_is(value: Any) -> String",
+        "description": "Shows the type of a value",
+        "examples": [
+          "what_is(42) -> \"int\"",
+          "what_is(\"hello\") -> \"string\"",
+          "what_is(true) -> \"bool\""
+        ]
+      },
+      {
+        "name": "whos",
+        "signature": "whos() -> Nil",
+        "description": "List all global variables",
+        "examples": [
+          "whos()"
+        ]
+      }
+    ],
+    "io": [
+      {
+        "name": "input",
+        "signature": "input(prompt: String?) -> String",
+        "description": "Read input from stdin with optional prompt",
+        "examples": [
+          "input() -> \"user typed this\"",
+          "input(\"Enter name: \") -> \"John\""
+        ]
+      },
+      {
+        "name": "print",
+        "signature": "print(values: Any) -> Nil",
+        "description": "Print values separated by spaces",
+        "examples": [
+          "print(\"Hello\", \"World\") -> Hello World",
+          "print(42, 3.14, true) -> 42 3.14 true"
+        ]
+      },
+      {
+        "name": "printf",
+        "signature": "printf(format: String, args: Any?) -> Nil",
+        "description": "Print formatted string with {} placeholders",
+        "examples": [
+          "printf(\"Hello {}\", \"World\") -> Hello World",
+          "printf(\"x={}, y={}\", 10, 20) -> x=10, y=20"
+        ]
+      },
+      {
+        "name": "println",
+        "signature": "println(values: Any) -> Nil",
+        "description": "Print values separated by spaces followed by newline",
+        "examples": [
+          "println(\"Hello World\") -> Hello World\\n",
+          "println(1, 2, 3) -> 1 2 3\\n"
+        ]
+      }
+    ],
+    "types": [
+      {
+        "name": "bool",
+        "signature": "bool(value: Any) -> Bool",
+        "description": "Convert a value to a boolean",
+        "examples": [
+          "bool(1) -> true",
+          "bool(0) -> false",
+          "bool(\"\") -> false",
+          "bool(\"hello\") -> true",
+          "bool(nil) -> false"
+        ]
+      },
+      {
+        "name": "double",
+        "signature": "double(value: Any) -> Double",
+        "description": "Convert a value to a double",
+        "examples": [
+          "double(42) -> 42.0",
+          "double(\"3.14\") -> 3.14",
+          "double(true) -> 1.0",
+          "double(false) -> 0.0"
+        ]
+      },
+      {
+        "name": "int",
+        "signature": "int(value: Any) -> Int",
+        "description": "Convert a value to an integer",
+        "examples": [
+          "int(3.14) -> 4",
+          "int(\"42\") -> 42",
+          "int(true) -> 1",
+          "int(false) -> 0"
+        ]
+      },
+      {
+        "name": "is_bool",
+        "signature": "is_bool(value: Any) -> Bool",
+        "description": "Check if value is a boolean",
+        "examples": [
+          "is_bool(true) -> true",
+          "is_bool(42) -> false"
+        ]
+      },
+      {
+        "name": "is_nil",
+        "signature": "is_nil(value: Any) -> Bool",
+        "description": "Check if value is nil",
+        "examples": [
+          "is_nil(nil) -> true",
+          "is_nil(42) -> false"
+        ]
+      },
+      {
+        "name": "is_number",
+        "signature": "is_number(value: Any) -> Bool",
+        "description": "Check if value is a number (int or double)",
+        "examples": [
+          "is_number(42) -> true",
+          "is_number(3.14) -> true",
+          "is_number(\"hello\") -> false"
+        ]
+      },
+      {
+        "name": "is_string",
+        "signature": "is_string(value: Any) -> Bool",
+        "description": "Check if value is a string",
+        "examples": [
+          "is_string(\"hello\") -> true",
+          "is_string(42) -> false"
+        ]
+      },
+      {
+        "name": "str",
+        "signature": "str(value: Any) -> String",
+        "description": "Convert a value to a string",
+        "examples": [
+          "str(42) -> \"42\"",
+          "str(3.14) -> \"3.14\"",
+          "str(true) -> \"true\"",
+          "str(nil) -> \"nil\"",
+          "str(complex(3, 4)) -> \"3+4i\""
+        ]
+      },
+      {
+        "name": "type_of",
+        "signature": "type_of(value: Any) -> String",
+        "description": "Get the type name of a value",
+        "examples": [
+          "type_of(42) -> \"int\"",
+          "type_of(3.14) -> \"double\"",
+          "type_of(true) -> \"bool\"",
+          "type_of(nil) -> \"nil\"",
+          "type_of(\"hello\") -> \"string\"",
+          "type_of(complex(1, 2)) -> \"complex\""
+        ]
+      }
+    ],
+    "math": [
+      {
+        "name": "abs",
+        "signature": "abs(value: Any) -> Number",
+        "description": "Absolute value or magnitude",
+        "examples": [
+          "abs(-5) -> 5",
+          "abs(3.14) -> 3.14",
+          "abs(complex(3, 4)) -> 5.0"
+        ]
+      },
+      {
+        "name": "acos",
+        "signature": "acos(value: Number) -> Double",
+        "description": "Arccosine function",
+        "examples": [
+          "acos(0) -> 1.5707963267948966"
+        ]
+      },
+      {
+        "name": "acosh",
+        "signature": "acosh(value: Number) -> Double",
+        "description": "Inverse hyperbolic cosine function",
+        "examples": [
+          "acosh(1) -> 0.0",
+          "acosh(2) -> 1.3169578969248166"
+        ]
+      },
+      {
+        "name": "asin",
+        "signature": "asin(value: Number) -> Double",
+        "description": "Arcsine function",
+        "examples": [
+          "asin(1) -> 1.5707963267948966"
+        ]
+      },
+      {
+        "name": "asinh",
+        "signature": "asinh(value: Number) -> Double",
+        "description": "Inverse hyperbolic sine function",
+        "examples": [
+          "asinh(0) -> 0.0",
+          "asinh(1) -> 0.881373587019543"
+        ]
+      },
+      {
+        "name": "atan",
+        "signature": "atan(value: Number) -> Double",
+        "description": "Arctangent function",
+        "examples": [
+          "atan(1) -> 0.7853981633974483"
+        ]
+      },
+      {
+        "name": "atan2",
+        "signature": "atan2(y: Number, x: Number) -> Double",
+        "description": "Two-argument arctangent (atan2(y, x))",
+        "examples": [
+          "atan2(1, 1) -> 0.7853981633974483",
+          "atan2(0, -1) -> 3.141592653589793"
+        ]
+      },
+      {
+        "name": "atanh",
+        "signature": "atanh(value: Number) -> Double",
+        "description": "Inverse hyperbolic tangent function",
+        "examples": [
+          "atanh(0) -> 0.0",
+          "atanh(0.5) -> 0.5493061443340548"
+        ]
+      },
+      {
+        "name": "ceil",
+        "signature": "ceil(value: Number) -> Int",
+        "description": "Ceiling function (round up to nearest integer)",
+        "examples": [
+          "ceil(3.2) -> 4"
+        ]
+      },
+      {
+        "name": "clamp",
+        "signature": "clamp(x: Number, min: Number, max: Number) -> Double",
+        "description": "Clamp value to range [min, max]",
+        "examples": [
+          "clamp(5, 0, 10) -> 5.0",
+          "clamp(15, 0, 10) -> 10.0",
+          "clamp(-5, 0, 10) -> 0.0"
+        ]
+      },
+      {
+        "name": "complex",
+        "signature": "complex(real: Number, imaginary: Number) -> Complex",
+        "description": "Creates a complex number from real and imaginary parts",
+        "examples": [
+          "complex(3, 4) -> 3+4i"
+        ]
+      },
+      {
+        "name": "conj",
+        "signature": "conj(complex: Complex) -> Complex",
+        "description": "Complex conjugate",
+        "examples": [
+          "conj(3+4i) -> 3-4i"
+        ]
+      },
+      {
+        "name": "cos",
+        "signature": "cos(value: Number) -> Double",
+        "description": "Cosine function",
+        "examples": [
+          "cos(0) -> 1.0"
+        ]
+      },
+      {
+        "name": "cosh",
+        "signature": "cosh(value: Number) -> Double",
+        "description": "Hyperbolic cosine function",
+        "examples": [
+          "cosh(0) -> 1.0",
+          "cosh(1) -> 1.5430806348152437"
+        ]
+      },
+      {
+        "name": "deg2rad",
+        "signature": "deg2rad(value: Number) -> Double",
+        "description": "Convert degrees to radians",
+        "examples": [
+          "deg2rad(180) -> 3.141592653589793",
+          "deg2rad(90) -> 1.5707963267948966"
+        ]
+      },
+      {
+        "name": "dot",
+        "signature": "dot(v1: Object, v2: Object) -> Double",
+        "description": "Dot product of two vectors",
+        "examples": [
+          "dot([1,2], [3,4]) -> 11.0"
+        ]
+      },
+      {
+        "name": "exp",
+        "signature": "exp(value: Number) -> Double",
+        "description": "Exponential function (e^x)",
+        "examples": [
+          "exp(1) -> 2.718281828459045"
+        ]
+      },
+      {
+        "name": "factorial",
+        "signature": "factorial(n: Int) -> Int",
+        "description": "Factorial function (n!)",
+        "examples": [
+          "factorial(5) -> 120",
+          "factorial(0) -> 1"
+        ]
+      },
+      {
+        "name": "floor",
+        "signature": "floor(value: Number) -> Int",
+        "description": "Floor function (round down to nearest integer)",
+        "examples": [
+          "floor(3.8) -> 3"
+        ]
+      },
+      {
+        "name": "gcd",
+        "signature": "gcd(a: Int, b: Int) -> Int",
+        "description": "Greatest common divisor",
+        "examples": [
+          "gcd(12, 8) -> 4",
+          "gcd(21, 14) -> 7"
+        ]
+      },
+      {
+        "name": "get_seed",
+        "signature": "get_seed() -> Int",
+        "description": "Get the current random number seed",
+        "examples": [
+          "get_seed() -> 12345"
+        ]
+      },
+      {
+        "name": "hypot",
+        "signature": "hypot(a: Number, b: Number) -> Double",
+        "description": "Euclidean distance sqrt(x\u00b2+y\u00b2)",
+        "examples": [
+          "hypot(3, 4) -> 5.0",
+          "hypot(5, 12) -> 13.0"
+        ]
+      },
+      {
+        "name": "imag",
+        "signature": "imag(complex: Complex) -> Double",
+        "description": "Extract imaginary part of complex number",
+        "examples": [
+          "imag(3+4i) -> 4.0"
+        ]
+      },
+      {
+        "name": "isfinite",
+        "signature": "isfinite(value: Number) -> Bool",
+        "description": "Check if a value is finite",
+        "examples": [
+          "isfinite(42.0) -> true",
+          "isfinite(1.0/0.0) -> false"
+        ]
+      },
+      {
+        "name": "isinf",
+        "signature": "isinf(value: Number) -> Bool",
+        "description": "Check if a value is infinite",
+        "examples": [
+          "isinf(1.0/0.0) -> true",
+          "isinf(5.0) -> false"
+        ]
+      },
+      {
+        "name": "isnan",
+        "signature": "isnan(value: Number) -> Bool",
+        "description": "Check if a value is NaN (Not a Number)",
+        "examples": [
+          "isnan(0.0/0.0) -> true",
+          "isnan(5.0) -> false"
+        ]
+      },
+      {
+        "name": "isprime",
+        "signature": "isprime(n: Int) -> Bool",
+        "description": "Check if a number is prime",
+        "examples": [
+          "isprime(17) -> true",
+          "isprime(10) -> false",
+          "isprime(2) -> true"
+        ]
+      },
+      {
+        "name": "lcm",
+        "signature": "lcm(a: Int, b: Int) -> Int",
+        "description": "Least common multiple",
+        "examples": [
+          "lcm(12, 8) -> 24",
+          "lcm(21, 14) -> 42"
+        ]
+      },
+      {
+        "name": "length",
+        "signature": "length(v: Object) -> Double",
+        "description": "Vector length",
+        "examples": [
+          "length([3,4]) -> 5.0"
+        ]
+      },
+      {
+        "name": "ln",
+        "signature": "ln(value: Number) -> Double",
+        "description": "Natural logarithm",
+        "examples": [
+          "ln(2.71828) -> 1.0"
+        ]
+      },
+      {
+        "name": "log10",
+        "signature": "log10(value: Number) -> Double",
+        "description": "Base-10 logarithm",
+        "examples": [
+          "log10(100) -> 2.0"
+        ]
+      },
+      {
+        "name": "log2",
+        "signature": "log2(value: Number) -> Double",
+        "description": "Base-2 logarithm",
+        "examples": [
+          "log2(8) -> 3.0"
+        ]
+      },
+      {
+        "name": "max",
+        "signature": "max(a: Number, b: Number) -> Double",
+        "description": "Maximum of two numbers",
+        "examples": [
+          "max(3, 7) -> 7.0"
+        ]
+      },
+      {
+        "name": "mean",
+        "signature": "mean(arr: Object) -> Double",
+        "description": "Mean of array",
+        "examples": [
+          "mean([1,2,3]) -> 2.0"
+        ]
+      },
+      {
+        "name": "min",
+        "signature": "min(a: Number, b: Number) -> Double",
+        "description": "Minimum of two numbers",
+        "examples": [
+          "min(3, 7) -> 3.0"
+        ]
+      },
+      {
+        "name": "nextprime",
+        "signature": "nextprime(n: Int) -> Int",
+        "description": "Find the next prime number after n",
+        "examples": [
+          "nextprime(10) -> 11",
+          "nextprime(20) -> 23"
+        ]
+      },
+      {
+        "name": "norm",
+        "signature": "norm(v: Object) -> Double",
+        "description": "Vector norm (magnitude)",
+        "examples": [
+          "norm([3,4]) -> 5.0"
+        ]
+      },
+      {
+        "name": "phase",
+        "signature": "phase(complex: Complex) -> Double",
+        "description": "Phase (argument) of a complex number",
+        "examples": [
+          "phase(complex(1, 1)) -> 0.7853981633974483"
+        ]
+      },
+      {
+        "name": "pi",
+        "signature": "pi() -> Double",
+        "description": "Pi constant (3.14159...)",
+        "examples": [
+          "pi() -> 3.141592653589793"
+        ]
+      },
+      {
+        "name": "pow",
+        "signature": "pow(a: Number, b: Number) -> Double",
+        "description": "Power function (base^exponent)",
+        "examples": [
+          "pow(2, 3) -> 8.0"
+        ]
+      },
+      {
+        "name": "rad2deg",
+        "signature": "rad2deg(value: Number) -> Double",
+        "description": "Convert radians to degrees",
+        "examples": [
+          "rad2deg(3.14159) -> 180.0",
+          "rad2deg(1.5708) -> 90.0"
+        ]
+      },
+      {
+        "name": "rand",
+        "signature": "rand() -> Double",
+        "description": "Random float in range [0, 1)",
+        "examples": [
+          "rand() -> 0.42"
+        ]
+      },
+      {
+        "name": "randint",
+        "signature": "randint(a: Number, b: Number) -> Int",
+        "description": "Generate a random integer in range [min, max]",
+        "examples": [
+          "randint(1, 10) -> 7"
+        ]
+      },
+      {
+        "name": "randn",
+        "signature": "randn() -> Double",
+        "description": "Random number from normal distribution",
+        "examples": [
+          "randn() -> -0.123"
+        ]
+      },
+      {
+        "name": "real",
+        "signature": "real(complex: Complex) -> Double",
+        "description": "Extract real part of complex number",
+        "examples": [
+          "real(3+4i) -> 3.0"
+        ]
+      },
+      {
+        "name": "round",
+        "signature": "round(value: Number) -> Int",
+        "description": "Round to nearest integer",
+        "examples": [
+          "round(3.6) -> 4"
+        ]
+      },
+      {
+        "name": "set_seed",
+        "signature": "set_seed(seed: Int) -> Int",
+        "description": "Set the random number seed",
+        "examples": [
+          "set_seed(42) -> 42"
+        ]
+      },
+      {
+        "name": "sign",
+        "signature": "sign(value: Number) -> Int",
+        "description": "Sign function (-1, 0, or 1)",
+        "examples": [
+          "sign(5.2) -> 1",
+          "sign(-3) -> -1",
+          "sign(0) -> 0"
+        ]
+      },
+      {
+        "name": "sin",
+        "signature": "sin(value: Number) -> Double",
+        "description": "Sine function",
+        "examples": [
+          "sin(pi()/2) -> 1.0"
+        ]
+      },
+      {
+        "name": "sinh",
+        "signature": "sinh(value: Number) -> Double",
+        "description": "Hyperbolic sine function",
+        "examples": [
+          "sinh(0) -> 0.0",
+          "sinh(1) -> 1.1752011936438014"
+        ]
+      },
+      {
+        "name": "sqrt",
+        "signature": "sqrt(value: Number) -> Double",
+        "description": "Square root",
+        "examples": [
+          "sqrt(16) -> 4.0"
+        ]
+      },
+      {
+        "name": "stddev",
+        "signature": "stddev(arr: Object) -> Double",
+        "description": "Standard deviation",
+        "examples": [
+          "stddev([1,2,3]) -> ~1.41"
+        ]
+      },
+      {
+        "name": "sum",
+        "signature": "sum(arr: Object) -> Double",
+        "description": "Sum of array elements",
+        "examples": [
+          "sum([1,2,3]) -> 6.0"
+        ]
+      },
+      {
+        "name": "tan",
+        "signature": "tan(value: Number) -> Double",
+        "description": "Tangent function",
+        "examples": [
+          "tan(pi()/4) -> 1.0"
+        ]
+      },
+      {
+        "name": "tanh",
+        "signature": "tanh(value: Number) -> Double",
+        "description": "Hyperbolic tangent function",
+        "examples": [
+          "tanh(0) -> 0.0",
+          "tanh(1) -> 0.7615941559557649"
+        ]
+      },
+      {
+        "name": "trunc",
+        "signature": "trunc(value: Number) -> Int",
+        "description": "Truncate to integer (remove fractional part)",
+        "examples": [
+          "trunc(3.9) -> 3",
+          "trunc(-2.5) -> -2"
+        ]
+      },
+      {
+        "name": "variance",
+        "signature": "variance(arr: Object) -> Double",
+        "description": "Variance of array",
+        "examples": [
+          "variance([1,2,3]) -> 1.0"
+        ]
+      }
+    ],
+    "utils": [
+      {
+        "name": "assert",
+        "signature": "assert(condition_or_actual: Any, expected: Any?) -> Nil",
+        "description": "Assert that a condition is true or two values are equal",
+        "examples": [
+          "assert(true) -> nil",
+          "assert(5 > 3) -> nil",
+          "assert(42, 42) -> nil",
+          "assert(\"hello\", \"world\") -> Error: Assertion failed"
+        ]
+      },
+      {
+        "name": "clone",
+        "signature": "clone(value: Any) -> Any",
+        "description": "Create a copy of a value",
+        "examples": [
+          "clone(42) -> 42",
+          "clone(\"hello\") -> \"hello\"",
+          "clone(linked_list()) -> [cloned list]"
+        ]
+      },
+      {
+        "name": "equals",
+        "signature": "equals(a: Any, b: Any) -> Bool",
+        "description": "Check if two values are equal",
+        "examples": [
+          "equals(42, 42) -> true",
+          "equals(\"hello\", \"world\") -> false",
+          "equals(nil, nil) -> true"
+        ]
+      },
+      {
+        "name": "exit",
+        "signature": "exit(code: Int?) -> Nil",
+        "description": "Exit the program with optional exit code",
+        "examples": [
+          "exit() -> exits with code 0",
+          "exit(1) -> exits with code 1"
+        ]
+      },
+      {
+        "name": "format",
+        "signature": "format(template: String, args: Any?) -> String",
+        "description": "Format string with {} placeholders",
+        "examples": [
+          "format(\"Hello {}\", \"World\") -> \"Hello World\"",
+          "format(\"x={}, y={}\", 10, 20) -> \"x=10, y=20\"",
+          "format(\"{{escaped}}\") -> \"{escaped}\""
+        ]
+      },
+      {
+        "name": "hash",
+        "signature": "hash(value: Any) -> Int",
+        "description": "Calculate hash code of a value",
+        "examples": [
+          "hash(42) -> 42",
+          "hash(\"hello\") -> 99162322",
+          "hash(3.14) -> 4614256656552045848"
+        ]
+      },
+      {
+        "name": "identity",
+        "signature": "identity(value: Any) -> Int",
+        "description": "Get unique identity hash of a value",
+        "examples": [
+          "identity(x) -> 140234567890",
+          "identity(y) -> 140234567894"
+        ]
+      },
+      {
+        "name": "panic",
+        "signature": "panic(message: String?) -> Nil",
+        "description": "Panic with optional message",
+        "examples": [
+          "panic() -> panic: panic called",
+          "panic(\"Something went wrong\") -> panic: Something went wrong"
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "name": "angle_between",
+        "signature": "angle_between(v1: Object, v2: Object) -> Double",
+        "description": "Compute angle in radians between two vectors",
+        "examples": [
+          "angle_between({1, 0}, {0, 1}) -> 1.5708",
+          "angle_between({1, 1}, {1, 0}) -> 0.7854"
+        ]
+      },
+      {
+        "name": "clear",
+        "signature": "clear(collection: Object) -> Nil",
+        "description": "Remove all elements from a collection",
+        "examples": [
+          "clear(list) -> nil",
+          "clear(vector) -> nil",
+          "clear(table) -> nil"
+        ]
+      },
+      {
+        "name": "contains",
+        "signature": "contains(collection: Any, value_or_key: Any) -> Bool",
+        "description": "Check if a collection contains a value or key",
+        "examples": [
+          "contains(list, 42) -> true",
+          "contains(table, \"key\") -> false",
+          "contains(\"hello\", \"ell\") -> true"
+        ]
+      },
+      {
+        "name": "correlation",
+        "signature": "correlation(v1: Object, v2: Object) -> Double",
+        "description": "Compute Pearson correlation coefficient between two vectors",
+        "examples": [
+          "correlation({1, 2, 3}, {2, 4, 6}) -> 1.0",
+          "correlation({1, 2, 3}, {3, 2, 1}) -> -1.0"
+        ]
+      },
+      {
+        "name": "covariance",
+        "signature": "covariance(v1: Object, v2: Object) -> Double",
+        "description": "Compute covariance between two vectors",
+        "examples": [
+          "covariance({1, 2, 3}, {2, 4, 6}) -> 2.0",
+          "covariance({1, 2, 3}, {3, 2, 1}) -> -1.0"
+        ]
+      },
+      {
+        "name": "cross",
+        "signature": "cross(v1: Object, v2: Object) -> Object",
+        "description": "Compute cross product of two 3D vectors",
+        "examples": [
+          "cross({1, 0, 0}, {0, 1, 0}) -> {0, 0, 1}",
+          "cross({1, 2, 3}, {4, 5, 6}) -> {-3, 6, -3}"
+        ]
+      },
+      {
+        "name": "cumprod",
+        "signature": "cumprod(vector: Object) -> Object",
+        "description": "Cumulative product of vector elements",
+        "examples": [
+          "cumprod({1, 2, 3, 4}) -> {1, 2, 6, 24}",
+          "cumprod({2, 2, 2}) -> {2, 4, 8}"
+        ]
+      },
+      {
+        "name": "cumsum",
+        "signature": "cumsum(vector: Object) -> Object",
+        "description": "Cumulative sum of vector elements",
+        "examples": [
+          "cumsum({1, 2, 3, 4}) -> {1, 3, 6, 10}",
+          "cumsum({1, 1, 1}) -> {1, 2, 3}"
+        ]
+      },
+      {
+        "name": "diff",
+        "signature": "diff(vector: Object) -> Object",
+        "description": "Differences between consecutive elements",
+        "examples": [
+          "diff({1, 3, 7, 10}) -> {2, 4, 3}",
+          "diff({10, 5, 8}) -> {-5, 3}"
+        ]
+      },
+      {
+        "name": "distance",
+        "signature": "distance(v1: Object, v2: Object) -> Double",
+        "description": "Compute Euclidean distance between two vectors",
+        "examples": [
+          "distance({0, 0}, {3, 4}) -> 5.0",
+          "distance({1, 2, 3}, {4, 5, 6}) -> 5.196"
+        ]
+      },
+      {
+        "name": "dot",
+        "signature": "dot(v1: Object, v2: Object) -> Double",
+        "description": "Compute dot product of two vectors",
+        "examples": [
+          "dot({1, 2, 3}, {4, 5, 6}) -> 32.0",
+          "dot({1, 0}, {0, 1}) -> 0.0"
+        ]
+      },
+      {
+        "name": "fvec",
+        "signature": "fvec(value: Number) -> Object",
+        "description": "Create a new float vector with specified capacity",
+        "examples": [
+          "fvec(10) -> [vector with capacity 10]",
+          "fvec(0) -> [empty vector]"
+        ]
+      },
+      {
+        "name": "get",
+        "signature": "get(collection: Object, index_or_key: Any) -> Any",
+        "description": "Get an element from a collection by index or key",
+        "examples": [
+          "get(list, 0) -> first_element",
+          "get(vector, 2) -> 3.14",
+          "get(table, \"key\") -> value"
+        ]
+      },
+      {
+        "name": "hash_table",
+        "signature": "hash_table() -> Object",
+        "description": "Create a new empty hash table",
+        "examples": [
+          "hash_table() -> {empty table}"
+        ]
+      },
+      {
+        "name": "histogram",
+        "signature": "histogram(vector: Object, bins: Int) -> Object",
+        "description": "Bin vector data into histogram",
+        "examples": [
+          "histogram({1, 2, 3, 4, 5}, 2) -> counts per bin",
+          "histogram(randn_vector, 10) -> 10 bins"
+        ]
+      },
+      {
+        "name": "insert",
+        "signature": "insert(collection: Object, index: Int, value: Number) -> Nil",
+        "description": "Insert a value at the specified index",
+        "examples": [
+          "insert(vector, 2, 3.14) -> nil",
+          "insert(list, 0, 42) -> nil"
+        ]
+      },
+      {
+        "name": "is_empty",
+        "signature": "is_empty(collection: Any) -> Bool",
+        "description": "Check if a collection is empty",
+        "examples": [
+          "is_empty(list) -> true",
+          "is_empty(vector) -> false",
+          "is_empty(\"\") -> true"
+        ]
+      },
+      {
+        "name": "len",
+        "signature": "len(collection: Any) -> Int",
+        "description": "Get the length of a collection or string",
+        "examples": [
+          "len(\"hello\") -> 5",
+          "len(list) -> 3",
+          "len(vector) -> 10",
+          "len(table) -> 2"
+        ]
+      },
+      {
+        "name": "lerp",
+        "signature": "lerp(a: Any, b: Any, t: Number) -> Any",
+        "description": "Linear interpolation between two values or vectors",
+        "examples": [
+          "lerp(0, 10, 0.5) -> 5.0",
+          "lerp({0, 0}, {10, 10}, 0.25) -> {2.5, 2.5}"
+        ]
+      },
+      {
+        "name": "linked_list",
+        "signature": "linked_list() -> Object",
+        "description": "Create a new empty linked list",
+        "examples": [
+          "linked_list() -> [empty list]"
+        ]
+      },
+      {
+        "name": "linspace",
+        "signature": "linspace(start: Number, end: Number, count: Int) -> Object",
+        "description": "Create evenly spaced values between start and end",
+        "examples": [
+          "linspace(0.0, 10.0, 5) -> [0, 2.5, 5, 7.5, 10]",
+          "linspace(1.0, 5.0, 5) -> [1, 2, 3, 4, 5]"
+        ]
+      },
+      {
+        "name": "magnitude",
+        "signature": "magnitude(vector: Object) -> Double",
+        "description": "Compute magnitude (length) of a vector",
+        "examples": [
+          "magnitude({3, 4}) -> 5.0",
+          "magnitude({1, 1, 1}) -> 1.732"
+        ]
+      },
+      {
+        "name": "maxl",
+        "signature": "maxl(vector: Object) -> Double",
+        "description": "Find the maximum value in a vector",
+        "examples": [
+          "maxl([3, 1, 4, 2]) -> 4.0",
+          "maxl(linspace(1, 4, 4)) -> 4.0"
+        ]
+      },
+      {
+        "name": "mean",
+        "signature": "mean(vector: Object) -> Double",
+        "description": "Calculate the mean (average) of all elements in a vector",
+        "examples": [
+          "mean([1, 2, 3, 4]) -> 2.5",
+          "mean(linspace(1, 4, 4)) -> 2.5"
+        ]
+      },
+      {
+        "name": "median",
+        "signature": "median(vector: Object) -> Double",
+        "description": "Compute median (50th percentile) of a vector",
+        "examples": [
+          "median({1, 2, 3, 4, 5}) -> 3.0",
+          "median({1, 2, 3, 4}) -> 2.5"
+        ]
+      },
+      {
+        "name": "merge",
+        "signature": "merge(vector1: Object, vector2: Object) -> Object",
+        "description": "Merge two vectors into a new vector",
+        "examples": [
+          "merge(v1, v2) -> combined vector",
+          "merge([1,2], [3,4]) -> [1,2,3,4]"
+        ]
+      },
+      {
+        "name": "minl",
+        "signature": "minl(vector: Object) -> Double",
+        "description": "Find the minimum value in a vector",
+        "examples": [
+          "minl([3, 1, 4, 2]) -> 1.0",
+          "minl(linspace(1, 4, 4)) -> 1.0"
+        ]
+      },
+      {
+        "name": "mode",
+        "signature": "mode(vector: Object) -> Double",
+        "description": "Find most frequent value in a vector",
+        "examples": [
+          "mode({1, 2, 2, 3}) -> 2.0",
+          "mode({5, 5, 5, 1, 2}) -> 5.0"
+        ]
+      },
+      {
+        "name": "moving_average",
+        "signature": "moving_average(vector: Object, window: Int) -> Object",
+        "description": "Simple moving average with specified window size",
+        "examples": [
+          "moving_average({1, 2, 3, 4, 5}, 3) -> {2, 3, 4}",
+          "moving_average({1, 3, 5, 7}, 2) -> {2, 4, 6}"
+        ]
+      },
+      {
+        "name": "normalize",
+        "signature": "normalize(vector: Object) -> Object",
+        "description": "Return unit vector in the same direction",
+        "examples": [
+          "normalize({3, 4}) -> {0.6, 0.8}",
+          "normalize({1, 1}) -> {0.707, 0.707}"
+        ]
+      },
+      {
+        "name": "nth",
+        "signature": "nth(collection: Object, index: Int) -> Any",
+        "description": "Get the nth element from a collection",
+        "examples": [
+          "nth(list, 0) -> first_element",
+          "nth(vector, 2) -> third_element"
+        ]
+      },
+      {
+        "name": "pairs",
+        "signature": "pairs(table: Object) -> Object",
+        "description": "Convert a hash table to a list of key-value pairs",
+        "examples": [
+          "pairs(hash_table) -> list_of_pairs",
+          "pairs(ht) -> [(key1, val1), (key2, val2)]"
+        ]
+      },
+      {
+        "name": "percentile",
+        "signature": "percentile(vector: Object, p: Number) -> Double",
+        "description": "Compute p-th percentile (0-100) of a vector",
+        "examples": [
+          "percentile({1, 2, 3, 4, 5}, 50) -> 3.0",
+          "percentile({1, 2, 3, 4}, 75) -> 3.25"
+        ]
+      },
+      {
+        "name": "pop",
+        "signature": "pop(collection: Object) -> Any",
+        "description": "Remove and return the last element from a list or vector",
+        "examples": [
+          "pop(list) -> last_element",
+          "pop(vector) -> 3.14"
+        ]
+      },
+      {
+        "name": "pop_front",
+        "signature": "pop_front(collection: Object) -> Any",
+        "description": "Remove and return the first element from a list or vector",
+        "examples": [
+          "pop_front(list) -> first_element",
+          "pop_front(vector) -> 1.5"
+        ]
+      },
+      {
+        "name": "project",
+        "signature": "project(v1: Object, v2: Object) -> Object",
+        "description": "Project vector v1 onto vector v2",
+        "examples": [
+          "project({3, 4}, {1, 0}) -> {3, 0}",
+          "project({2, 3}, {1, 1}) -> {2.5, 2.5}"
+        ]
+      },
+      {
+        "name": "push",
+        "signature": "push(collection: Object, values: Any) -> Nil",
+        "description": "Add one or more elements to the end of a list or vector",
+        "examples": [
+          "push(list, 1, 2, 3) -> nil",
+          "push(vector, 1.5, 2.7) -> nil"
+        ]
+      },
+      {
+        "name": "push_front",
+        "signature": "push_front(collection: Object, value: Any) -> Nil",
+        "description": "Add an element to the front of a list or vector",
+        "examples": [
+          "push_front(list, 42) -> nil",
+          "push_front(vector, 1.5) -> nil"
+        ]
+      },
+      {
+        "name": "put",
+        "signature": "put(table: Object, key: String, value: Any) -> Nil",
+        "description": "Add a key-value pair to a hash table",
+        "examples": [
+          "put(table, \"key\", \"value\") -> nil",
+          "put(ht, \"count\", 42) -> nil"
+        ]
+      },
+      {
+        "name": "quantile",
+        "signature": "quantile(vector: Object, q: Number) -> Double",
+        "description": "Compute q-th quantile (0-1) of a vector",
+        "examples": [
+          "quantile({1, 2, 3, 4, 5}, 0.5) -> 3.0",
+          "quantile({1, 2, 3, 4}, 0.75) -> 3.25"
+        ]
+      },
+      {
+        "name": "range",
+        "signature": "range(start_or_end: Int, end: Int?, step: Int?) -> Object",
+        "description": "Create a range object for iteration",
+        "examples": [
+          "range(5) -> 0..5",
+          "range(1, 10) -> 1..10",
+          "range(0, 10, 2) -> 0,2,4,6,8"
+        ]
+      },
+      {
+        "name": "range_to_array",
+        "signature": "range_to_array(range: Object) -> Object",
+        "description": "Convert a range object to an array (vector)",
+        "examples": [
+          "range_to_array(1..5) -> [1, 2, 3, 4]",
+          "range_to_array(1..=5) -> [1, 2, 3, 4, 5]",
+          "range_to_array(range(0, 10, 2)) -> [0, 2, 4, 6, 8]"
+        ]
+      },
+      {
+        "name": "reject",
+        "signature": "reject(v1: Object, v2: Object) -> Object",
+        "description": "Reject vector v1 from vector v2 (orthogonal component)",
+        "examples": [
+          "reject({3, 4}, {1, 0}) -> {0, 4}",
+          "reject({2, 3}, {1, 1}) -> {-0.5, 0.5}"
+        ]
+      },
+      {
+        "name": "remove",
+        "signature": "remove(collection: Object, index: Int) -> Any",
+        "description": "Remove and return the value at the specified index",
+        "examples": [
+          "remove(vector, 2) -> 3.14",
+          "remove(list, 0) -> first_element"
+        ]
+      },
+      {
+        "name": "reverse",
+        "signature": "reverse(collection: Object) -> Nil",
+        "description": "Reverse the order of elements in a collection in place",
+        "examples": [
+          "reverse(vector) -> nil (vector is reversed)",
+          "reverse(list) -> nil (list is reversed)"
+        ]
+      },
+      {
+        "name": "search",
+        "signature": "search(collection: Object, value: Number) -> Int",
+        "description": "Find the index of a value in a collection",
+        "examples": [
+          "search(vector, 3.14) -> 2",
+          "search(list, 42) -> 0"
+        ]
+      },
+      {
+        "name": "set",
+        "signature": "set(collection: Object, index_or_key: Any, value: Any) -> Nil",
+        "description": "Set an element in a collection by index or key",
+        "examples": [
+          "set(list, 0, 42) -> nil",
+          "set(vector, 2, 3.14) -> nil",
+          "set(table, \"key\", \"value\") -> nil"
+        ]
+      },
+      {
+        "name": "slice",
+        "signature": "slice(vector: Object, start: Int, end: Int) -> Object",
+        "description": "Extract a portion of a vector from start to end index",
+        "examples": [
+          "slice(vector, 0, 3) -> first 4 elements",
+          "slice(v, 2, 5) -> elements at indices 2-5"
+        ]
+      },
+      {
+        "name": "sort",
+        "signature": "sort(collection: Object) -> Nil",
+        "description": "Sort a collection in place",
+        "examples": [
+          "sort(vector) -> nil (vector is sorted)",
+          "sort(list) -> nil (list is sorted)"
+        ]
+      },
+      {
+        "name": "splice",
+        "signature": "splice(vector: Object, start: Int, end: Int) -> Object",
+        "description": "Remove and return a portion of a vector from start to end index",
+        "examples": [
+          "splice(vector, 0, 3) -> removes first 4 elements",
+          "splice(v, 2, 5) -> removes elements at indices 2-5"
+        ]
+      },
+      {
+        "name": "std",
+        "signature": "std(vector: Object) -> Double",
+        "description": "Calculate the standard deviation of all elements in a vector (alias for stddev)",
+        "examples": [
+          "std([1, 2, 3, 4]) -> 1.118",
+          "std(linspace(1, 4, 4)) -> 1.118"
+        ]
+      },
+      {
+        "name": "stddev",
+        "signature": "stddev(vector: Object) -> Double",
+        "description": "Calculate the standard deviation of all elements in a vector",
+        "examples": [
+          "stddev([1, 2, 3, 4]) -> 1.118",
+          "stddev(linspace(1, 4, 4)) -> 1.118"
+        ]
+      },
+      {
+        "name": "sum",
+        "signature": "sum(vector: Object) -> Double",
+        "description": "Calculate the sum of all elements in a vector",
+        "examples": [
+          "sum([1, 2, 3, 4]) -> 10.0",
+          "sum(linspace(1, 4, 4)) -> 10.0"
+        ]
+      },
+      {
+        "name": "vari",
+        "signature": "vari(vector: Object) -> Double",
+        "description": "Calculate the variance of all elements in a vector",
+        "examples": [
+          "vari([1, 2, 3, 4]) -> 1.25",
+          "vari(linspace(1, 4, 4)) -> 1.25"
+        ]
+      }
+    ],
+    "matrix": [
+      {
+        "name": "cholesky",
+        "signature": "cholesky(matrix: Object) -> Object",
+        "description": "Calculate Cholesky decomposition A = L*L^T for symmetric positive definite matrices",
+        "examples": [
+          "cholesky(A) -> #{\"L\": lower_triangular_matrix}",
+          "result = cholesky(A); if (result != null) L = result[\"L\"];"
+        ]
+      },
+      {
+        "name": "condNumber",
+        "signature": "condNumber(matrix: Object) -> Double",
+        "description": "Calculate the condition number \u03ba(A) = \u03c3_max / \u03c3_min for numerical stability assessment",
+        "examples": [
+          "condNumber(A) -> condition number (double)",
+          "if (condNumber(A) > 1e10) print(\"ill-conditioned matrix\")"
+        ]
+      },
+      {
+        "name": "det",
+        "signature": "det(matrix: Object) -> Double",
+        "description": "Calculate the determinant of a square matrix",
+        "examples": [
+          "det([[1, 2], [3, 4]]) -> -2.0",
+          "det(eye(3)) -> 1.0"
+        ]
+      },
+      {
+        "name": "eig",
+        "signature": "eig(matrix: Object) -> Object",
+        "description": "Calculate eigenvalues and eigenvectors using QR algorithm (for symmetric matrices)",
+        "examples": [
+          "eig(A) -> #{\"eigenvalues\": vals_vector, \"eigenvectors\": vecs_matrix}",
+          "result = eig(A); vals = result[\"eigenvalues\"];"
+        ]
+      },
+      {
+        "name": "eye",
+        "signature": "eye(size_or_rows: Int, cols: Int?) -> Object",
+        "description": "Create an identity matrix of the specified size",
+        "examples": [
+          "eye(3) -> 3x3 identity matrix",
+          "eye(2, 3) -> 2x3 identity matrix"
+        ]
+      },
+      {
+        "name": "flatten",
+        "signature": "flatten(matrix: Object) -> Object",
+        "description": "Flatten a matrix into a vector",
+        "examples": [
+          "flatten([[1, 2], [3, 4]]) -> [1, 3, 2, 4] (column-major)",
+          "flatten(eye(2)) -> [1, 0, 0, 1]"
+        ]
+      },
+      {
+        "name": "horzcat",
+        "signature": "horzcat(matrix1: Object, matrix2: Object) -> Object",
+        "description": "Horizontally concatenate two matrices",
+        "examples": [
+          "horzcat([1; 2], [3; 4]) -> [1, 3; 2, 4]",
+          "horzcat(A, B) -> [A B]"
+        ]
+      },
+      {
+        "name": "inv",
+        "signature": "inv(matrix: Object) -> Object",
+        "description": "Calculate the inverse of a square matrix",
+        "examples": [
+          "inv([[1, 2], [3, 4]]) -> inverse matrix",
+          "inv(eye(3)) -> eye(3)"
+        ]
+      },
+      {
+        "name": "lu",
+        "signature": "lu(matrix: Object) -> Object",
+        "description": "Calculate the LU decomposition of a square matrix",
+        "examples": [
+          "lu(A) -> #{ \"L\": L, \"U\": U, \"P\": P }"
+        ]
+      },
+      {
+        "name": "matrix_create",
+        "signature": "matrix_create(data: Object, rows: Int, cols: Int) -> Object",
+        "description": "Create a matrix from vector data with specified dimensions",
+        "examples": [
+          "matrix_create([1, 2, 3, 4], 2, 2) -> 2x2 matrix",
+          "matrix_create(data_vec, m, n) -> m\u00d7n matrix"
+        ]
+      },
+      {
+        "name": "matrix_get",
+        "signature": "matrix_get(matrix: Object, row: Int, col: Int) -> Double",
+        "description": "Get the value at a specific position in a matrix",
+        "examples": [
+          "matrix_get(A, 0, 1) -> value at row 0, column 1",
+          "matrix_get(eye(3), 1, 1) -> 1.0"
+        ]
+      },
+      {
+        "name": "matrix_set",
+        "signature": "matrix_set(matrix: Object, row: Int, col: Int, value: Number) -> Object",
+        "description": "Set the value at a specific position in a matrix",
+        "examples": [
+          "matrix_set(A, 0, 1, 5.0) -> modified matrix",
+          "matrix_set(zeros(2), 1, 0, 3.14) -> matrix with value set"
+        ]
+      },
+      {
+        "name": "norm",
+        "signature": "norm(matrix: Object) -> Double",
+        "description": "Calculate the Frobenius norm of a matrix",
+        "examples": [
+          "norm([[3, 4]]) -> 5.0",
+          "norm(eye(2)) -> sqrt(2)"
+        ]
+      },
+      {
+        "name": "ones",
+        "signature": "ones(size_or_rows: Int, cols: Int?) -> Object",
+        "description": "Create a matrix filled with ones",
+        "examples": [
+          "ones(2) -> 2x2 matrix of ones",
+          "ones(3, 2) -> 3x2 matrix of ones"
+        ]
+      },
+      {
+        "name": "qr",
+        "signature": "qr(matrix: Object) -> Object",
+        "description": "Calculate the QR decomposition using Gram-Schmidt orthogonalization",
+        "examples": [
+          "qr(A) -> #{\"Q\": Q_matrix, \"R\": R_matrix}",
+          "q, r = qr(A); // Access as hash table"
+        ]
+      },
+      {
+        "name": "rand",
+        "signature": "rand(size_or_rows: Int, cols: Int?) -> Object",
+        "description": "Create a matrix filled with random values between 0 and 1",
+        "examples": [
+          "rand(2) -> 2x2 matrix of random values",
+          "rand(3, 2) -> 3x2 matrix of random values"
+        ]
+      },
+      {
+        "name": "randn",
+        "signature": "randn(size_or_rows: Int, cols: Int?) -> Object",
+        "description": "Create a matrix filled with normally distributed random values",
+        "examples": [
+          "randn(2) -> 2x2 matrix of normal random values",
+          "randn(3, 2) -> 3x2 matrix of normal random values"
+        ]
+      },
+      {
+        "name": "rank",
+        "signature": "rank(matrix: Object) -> Int",
+        "description": "Calculate the rank of a matrix",
+        "examples": [
+          "rank([[1, 2], [2, 4]]) -> 1",
+          "rank(eye(3)) -> 3"
+        ]
+      },
+      {
+        "name": "reshape",
+        "signature": "reshape(matrix: Object, rows: Int, cols: Int) -> Object",
+        "description": "Reshape a matrix to new dimensions",
+        "examples": [
+          "reshape(A, 2, 3) -> reshape A to 2x3",
+          "reshape([1, 2, 3, 4], 2, 2) -> 2x2 matrix"
+        ]
+      },
+      {
+        "name": "rref",
+        "signature": "rref(matrix: Object) -> Object",
+        "description": "Calculate the reduced row echelon form of a matrix",
+        "examples": [
+          "rref([[1, 2], [2, 4]]) -> row echelon form",
+          "rref(A) -> reduced form of A"
+        ]
+      },
+      {
+        "name": "size",
+        "signature": "size(matrix: Object) -> Object",
+        "description": "Get the dimensions of a matrix",
+        "examples": [
+          "size([[1, 2, 3], [4, 5, 6]]) -> [2, 3]",
+          "size(eye(4)) -> [4, 4]"
+        ]
+      },
+      {
+        "name": "solve",
+        "signature": "solve(matrix1: Object, matrix2: Object) -> Object",
+        "description": "Solve a linear system Ax = b using LU decomposition",
+        "examples": [
+          "solve(A, b) -> solution vector/matrix x"
+        ]
+      },
+      {
+        "name": "svd",
+        "signature": "svd(matrix: Object) -> Object",
+        "description": "Calculate Singular Value Decomposition (U, S, V^T) via power iteration",
+        "examples": [
+          "svd(A) -> #{\"U\": U_matrix, \"S\": singular_values, \"V\": V_matrix}",
+          "result = svd(A); u = result[\"U\"]; s = result[\"S\"]; v = result[\"V\"];"
+        ]
+      },
+      {
+        "name": "trace",
+        "signature": "trace(matrix: Object) -> Double",
+        "description": "Calculate the trace (sum of diagonal elements) of a matrix",
+        "examples": [
+          "trace([[1, 2], [3, 4]]) -> 5.0",
+          "trace(eye(3)) -> 3.0"
+        ]
+      },
+      {
+        "name": "transpose",
+        "signature": "transpose(matrix: Object) -> Object",
+        "description": "Calculate the transpose of a matrix",
+        "examples": [
+          "transpose([[1, 2], [3, 4]]) -> [[1, 3], [2, 4]]",
+          "transpose(A) -> A'"
+        ]
+      },
+      {
+        "name": "vertcat",
+        "signature": "vertcat(matrix1: Object, matrix2: Object) -> Object",
+        "description": "Vertically concatenate two matrices",
+        "examples": [
+          "vertcat([1, 2], [3, 4]) -> [1, 2; 3, 4]",
+          "vertcat(A, B) -> [A; B]"
+        ]
+      },
+      {
+        "name": "zeros",
+        "signature": "zeros(size_or_rows: Int, cols: Int?) -> Object",
+        "description": "Create a matrix filled with zeros",
+        "examples": [
+          "zeros(2) -> 2x2 matrix of zeros",
+          "zeros(3, 2) -> 3x2 matrix of zeros"
+        ]
+      }
+    ],
+    "json": [
+      {
+        "name": "json_get",
+        "signature": "json_get(json_object: Object, key: String) -> Any",
+        "description": "Get a value from a JSON object by key",
+        "examples": [
+          "json_get(json_parse(\"{\\\"name\\\": \\\"John\\\"}\"), \"name\") -> \"John\"",
+          "json_get(json_parse(\"{\\\"age\\\": 30}\"), \"age\") -> 30",
+          "json_get(json_parse(\"{}\"), \"missing\") -> nil"
+        ]
+      },
+      {
+        "name": "json_is_valid",
+        "signature": "json_is_valid(json_string: String) -> Bool",
+        "description": "Check if a string is valid JSON",
+        "examples": [
+          "json_is_valid(\"{\\\"valid\\\": true}\") -> true",
+          "json_is_valid(\"{invalid json}\") -> false",
+          "json_is_valid(\"42\") -> true",
+          "json_is_valid(\"'single quotes'\") -> false"
+        ]
+      },
+      {
+        "name": "json_parse",
+        "signature": "json_parse(json_string: String) -> Any",
+        "description": "Parse a JSON string into a MufiZ value",
+        "examples": [
+          "json_parse(\"{\\\"name\\\": \\\"John\\\", \\\"age\\\": 30}\") -> hash table",
+          "json_parse(\"[1, 2, 3]\") -> float vector",
+          "json_parse(\"\\\"hello\\\"\") -> \"hello\"",
+          "json_parse(\"42\") -> 42",
+          "json_parse(\"true\") -> true",
+          "json_parse(\"null\") -> nil"
+        ]
+      },
+      {
+        "name": "json_pretty",
+        "signature": "json_pretty(value: Any) -> String",
+        "description": "Convert a value to pretty-printed JSON string",
+        "examples": [
+          "json_pretty(#{\"a\": 1, \"b\": 2}) -> formatted JSON string",
+          "json_pretty({1, 2, 3}) -> formatted JSON array"
+        ]
+      },
+      {
+        "name": "json_set",
+        "signature": "json_set(json_object: Object, key: String, value: Any) -> Object",
+        "description": "Set a value in a JSON object by key",
+        "examples": [
+          "json_set(json_parse(\"{}\"), \"name\", \"John\") -> modified object",
+          "json_set(obj, \"count\", 42) -> object with count set to 42"
+        ]
+      },
+      {
+        "name": "json_stringify",
+        "signature": "json_stringify(value: Any) -> String",
+        "description": "Convert a MufiZ value to JSON string",
+        "examples": [
+          "json_stringify(#{\"name\": \"John\", \"age\": 30}) -> \"{\\\"name\\\":\\\"John\\\",\\\"age\\\":30}\"",
+          "json_stringify({1, 2, 3}) -> \"[1,2,3]\"",
+          "json_stringify(\"hello\") -> \"\\\"hello\\\"\"",
+          "json_stringify(42) -> \"42\"",
+          "json_stringify(true) -> \"true\"",
+          "json_stringify(nil) -> \"null\""
+        ]
+      }
+    ],
+    "tensor": [
+      {
+        "name": "tensor_add",
+        "signature": "tensor_add(tensor1: Object, tensor2: Object) -> Object",
+        "description": "Add two tensors element-wise",
+        "examples": [
+          "tensor_add(t1, t2)"
+        ]
+      },
+      {
+        "name": "tensor_add_scalar",
+        "signature": "tensor_add_scalar(tensor: Object, scalar: Double) -> Object",
+        "description": "Add scalar to all elements",
+        "examples": [
+          "tensor_add_scalar(t, 5.0)"
+        ]
+      },
+      {
+        "name": "tensor_elem_divide",
+        "signature": "tensor_elem_divide(tensor1: Object, tensor2: Object) -> Object",
+        "description": "Divide two tensors element-wise",
+        "examples": [
+          "tensor_elem_divide(t1, t2)"
+        ]
+      },
+      {
+        "name": "tensor_elem_multiply",
+        "signature": "tensor_elem_multiply(tensor1: Object, tensor2: Object) -> Object",
+        "description": "Multiply two tensors element-wise (Hadamard product)",
+        "examples": [
+          "tensor_elem_multiply(t1, t2)"
+        ]
+      },
+      {
+        "name": "tensor_eye",
+        "signature": "tensor_eye(n: Int) -> Object",
+        "description": "Create an identity matrix (2D tensor)",
+        "examples": [
+          "tensor_eye(3) -> 3\u00d73 identity matrix"
+        ]
+      },
+      {
+        "name": "tensor_flatten",
+        "signature": "tensor_flatten(tensor: Object) -> Object",
+        "description": "Flatten tensor to 1D",
+        "examples": [
+          "tensor_flatten(t) -> 1D tensor"
+        ]
+      },
+      {
+        "name": "tensor_get_1d",
+        "signature": "tensor_get_1d(tensor: Object, index: Int) -> Double",
+        "description": "Get element from 1D tensor (vector)",
+        "examples": [
+          "tensor_get_1d(v, 0)"
+        ]
+      },
+      {
+        "name": "tensor_get_2d",
+        "signature": "tensor_get_2d(tensor: Object, row: Int, col: Int) -> Double",
+        "description": "Get element from 2D tensor (matrix)",
+        "examples": [
+          "tensor_get_2d(m, 0, 1)"
+        ]
+      },
+      {
+        "name": "tensor_matmul",
+        "signature": "tensor_matmul(tensor1: Object, tensor2: Object) -> Object",
+        "description": "Matrix multiplication for 2D tensors",
+        "examples": [
+          "tensor_matmul(m1, m2)"
+        ]
+      },
+      {
+        "name": "tensor_mean",
+        "signature": "tensor_mean(tensor: Object) -> Double",
+        "description": "Calculate mean of all elements",
+        "examples": [
+          "tensor_mean(t)"
+        ]
+      },
+      {
+        "name": "tensor_rank",
+        "signature": "tensor_rank(tensor: Object) -> Int",
+        "description": "Get the rank (number of dimensions) of a tensor",
+        "examples": [
+          "tensor_rank(t) -> 2 for a matrix"
+        ]
+      },
+      {
+        "name": "tensor_scalar_multiply",
+        "signature": "tensor_scalar_multiply(tensor: Object, scalar: Double) -> Object",
+        "description": "Multiply all elements by scalar",
+        "examples": [
+          "tensor_scalar_multiply(t, 2.0)"
+        ]
+      },
+      {
+        "name": "tensor_set_1d",
+        "signature": "tensor_set_1d(tensor: Object, index: Int, value: Double) -> Nil",
+        "description": "Set element in 1D tensor (vector)",
+        "examples": [
+          "tensor_set_1d(v, 0, 5.0)"
+        ]
+      },
+      {
+        "name": "tensor_set_2d",
+        "signature": "tensor_set_2d(tensor: Object, row: Int, col: Int, value: Double) -> Nil",
+        "description": "Set element in 2D tensor (matrix)",
+        "examples": [
+          "tensor_set_2d(m, 0, 1, 3.14)"
+        ]
+      },
+      {
+        "name": "tensor_subtract",
+        "signature": "tensor_subtract(tensor1: Object, tensor2: Object) -> Object",
+        "description": "Subtract two tensors element-wise",
+        "examples": [
+          "tensor_subtract(t1, t2)"
+        ]
+      },
+      {
+        "name": "tensor_sum",
+        "signature": "tensor_sum(tensor: Object) -> Double",
+        "description": "Sum all elements in tensor",
+        "examples": [
+          "tensor_sum(t)"
+        ]
+      },
+      {
+        "name": "tensor_total_size",
+        "signature": "tensor_total_size(tensor: Object) -> Int",
+        "description": "Get total number of elements in tensor",
+        "examples": [
+          "tensor_total_size(t) -> total elements"
+        ]
+      },
+      {
+        "name": "tensor_transpose",
+        "signature": "tensor_transpose(tensor: Object) -> Object",
+        "description": "Transpose 2D tensor",
+        "examples": [
+          "tensor_transpose(m)"
+        ]
+      }
+    ],
+    "serde": [
+      {
+        "name": "serde_deserialize",
+        "signature": "serde_deserialize(data: String, format: String, options: Object?) -> Any",
+        "description": "Deserialize a string to a value using the specified format",
+        "examples": [
+          "serde_deserialize(\"{\\\"key\\\":\\\"value\\\"}\", \"json\") // -> {key: \"value\"}",
+          "serde_deserialize(yaml_data, \"yaml\", {strict_types: false})"
+        ]
+      },
+      {
+        "name": "serde_detect_format",
+        "signature": "serde_detect_format(data: String) -> String",
+        "description": "Detect the format of serialized data",
+        "examples": [
+          "serde_detect_format(\"{\\\"key\\\": \\\"value\\\"}\") // -> \"json\"",
+          "serde_detect_format(\"name: John\") // -> \"yaml\""
+        ]
+      },
+      {
+        "name": "serde_from_json",
+        "signature": "serde_from_json(json_string: String) -> Any",
+        "description": "Deserialize a JSON string to a value",
+        "examples": [
+          "serde_from_json(\"{\\\"name\\\":\\\"John\\\"}\") // -> {name: \"John\"}",
+          "serde_from_json(\"[1,2,3]\") // -> [1, 2, 3]"
+        ]
+      },
+      {
+        "name": "serde_from_toml",
+        "signature": "serde_from_toml(toml_string: String) -> Object",
+        "description": "Deserialize a TOML string to a value",
+        "examples": [
+          "serde_from_toml(\"name = \\\"value\\\"\") // -> {name: \"value\"}"
+        ]
+      },
+      {
+        "name": "serde_from_yaml",
+        "signature": "serde_from_yaml(yaml_string: String) -> Any",
+        "description": "Deserialize a YAML string to a value",
+        "examples": [
+          "serde_from_yaml(\"name: John\\nage: 30\") // -> {name: \"John\", age: 30}"
+        ]
+      },
+      {
+        "name": "serde_serialize",
+        "signature": "serde_serialize(value: Any, format: String, options: Object?) -> String",
+        "description": "Serialize a value to a string using the specified format",
+        "examples": [
+          "serde_serialize({key: \"value\"}, \"json\") // -> \"{\"key\":\"value\"}\"",
+          "serde_serialize(data, \"yaml\", {pretty: true}) // -> Pretty YAML output"
+        ]
+      },
+      {
+        "name": "serde_to_json",
+        "signature": "serde_to_json(value: Any, pretty: Bool?) -> String",
+        "description": "Serialize a value to JSON format",
+        "examples": [
+          "serde_to_json({name: \"John\", age: 30}) // -> \"{\"name\":\"John\",\"age\":30}\"",
+          "serde_to_json(data, true) // -> Pretty printed JSON"
+        ]
+      },
+      {
+        "name": "serde_to_toml",
+        "signature": "serde_to_toml(value: Object) -> String",
+        "description": "Serialize a value to TOML format",
+        "examples": [
+          "serde_to_toml({database: {host: \"localhost\", port: 5432}}) // -> TOML config"
+        ]
+      },
+      {
+        "name": "serde_to_yaml",
+        "signature": "serde_to_yaml(value: Any, pretty: Bool?) -> String",
+        "description": "Serialize a value to YAML format",
+        "examples": [
+          "serde_to_yaml({name: \"John\", hobbies: [\"reading\", \"coding\"]}) // -> YAML output",
+          "serde_to_yaml(data, false) // -> Flow style YAML"
+        ]
+      },
+      {
+        "name": "serde_validate",
+        "signature": "serde_validate(data: String, format: String) -> Bool",
+        "description": "Validate if data conforms to the specified format",
+        "examples": [
+          "serde_validate(\"{\\\"valid\\\": true}\", \"json\") // -> true",
+          "serde_validate(\"invalid json{\", \"json\") // -> false"
+        ]
+      }
+    ],
+    "symbolic": [
+      {
+        "name": "sym_abs",
+        "signature": "sym_abs(expr: Any) -> Any",
+        "description": "Absolute value of expression",
+        "examples": [
+          "sym_abs(x)"
+        ]
+      },
+      {
+        "name": "sym_add",
+        "signature": "sym_add(left: Any, right: Any) -> Any",
+        "description": "Add two symbolic expressions",
+        "examples": [
+          "sym_add(x, y)"
+        ]
+      },
+      {
+        "name": "sym_const",
+        "signature": "sym_const(value: Double) -> Any",
+        "description": "Create a constant symbolic expression",
+        "examples": [
+          "sym_const(3.14)"
+        ]
+      },
+      {
+        "name": "sym_cos",
+        "signature": "sym_cos(expr: Any) -> Any",
+        "description": "Cosine of expression",
+        "examples": [
+          "sym_cos(x)"
+        ]
+      },
+      {
+        "name": "sym_derivative",
+        "signature": "sym_derivative(expr: Any, wrt: String) -> Any",
+        "description": "Compute derivative with respect to a variable",
+        "examples": [
+          "sym_derivative(expr, \"x\")"
+        ]
+      },
+      {
+        "name": "sym_div",
+        "signature": "sym_div(num: Any, denom: Any) -> Any",
+        "description": "Divide two symbolic expressions",
+        "examples": [
+          "sym_div(x, y)"
+        ]
+      },
+      {
+        "name": "sym_evaluate",
+        "signature": "sym_evaluate(expr: Any) -> Double",
+        "description": "Evaluate symbolic expression to numeric value",
+        "examples": [
+          "sym_evaluate(expr)"
+        ]
+      },
+      {
+        "name": "sym_exp",
+        "signature": "sym_exp(expr: Any) -> Any",
+        "description": "Exponential of expression",
+        "examples": [
+          "sym_exp(x)"
+        ]
+      },
+      {
+        "name": "sym_expand",
+        "signature": "sym_expand(expr: Any) -> Any",
+        "description": "Expand/distribute algebraic expression",
+        "examples": [
+          "sym_expand(expr)"
+        ]
+      },
+      {
+        "name": "sym_get_variables",
+        "signature": "sym_get_variables(expr: Any) -> Any",
+        "description": "Extract all variables from an expression",
+        "examples": [
+          "sym_get_variables(expr)"
+        ]
+      },
+      {
+        "name": "sym_is_constant",
+        "signature": "sym_is_constant(expr: Any) -> Bool",
+        "description": "Check if expression is constant",
+        "examples": [
+          "sym_is_constant(expr)"
+        ]
+      },
+      {
+        "name": "sym_log",
+        "signature": "sym_log(expr: Any) -> Any",
+        "description": "Natural log of expression",
+        "examples": [
+          "sym_log(x)"
+        ]
+      },
+      {
+        "name": "sym_mul",
+        "signature": "sym_mul(left: Any, right: Any) -> Any",
+        "description": "Multiply two symbolic expressions",
+        "examples": [
+          "sym_mul(x, y)"
+        ]
+      },
+      {
+        "name": "sym_negate",
+        "signature": "sym_negate(expr: Any) -> Any",
+        "description": "Negate expression",
+        "examples": [
+          "sym_negate(x)"
+        ]
+      },
+      {
+        "name": "sym_pow",
+        "signature": "sym_pow(base: Any, exp: Any) -> Any",
+        "description": "Raise to power",
+        "examples": [
+          "sym_pow(x, 2)"
+        ]
+      },
+      {
+        "name": "sym_simplify",
+        "signature": "sym_simplify(expr: Any) -> Any",
+        "description": "Simplify algebraic expression",
+        "examples": [
+          "sym_simplify(expr)"
+        ]
+      },
+      {
+        "name": "sym_sin",
+        "signature": "sym_sin(expr: Any) -> Any",
+        "description": "Sine of expression",
+        "examples": [
+          "sym_sin(x)"
+        ]
+      },
+      {
+        "name": "sym_sqrt",
+        "signature": "sym_sqrt(expr: Any) -> Any",
+        "description": "Square root of expression",
+        "examples": [
+          "sym_sqrt(x)"
+        ]
+      },
+      {
+        "name": "sym_sub",
+        "signature": "sym_sub(left: Any, right: Any) -> Any",
+        "description": "Subtract two symbolic expressions",
+        "examples": [
+          "sym_sub(x, y)"
+        ]
+      },
+      {
+        "name": "sym_substitute",
+        "signature": "sym_substitute(expr: Any, var_name: String, value: Any) -> Any",
+        "description": "Substitute variable in expression",
+        "examples": [
+          "sym_substitute(expr, \"x\", 2)"
+        ]
+      },
+      {
+        "name": "sym_tan",
+        "signature": "sym_tan(expr: Any) -> Any",
+        "description": "Tangent of expression",
+        "examples": [
+          "sym_tan(x)"
+        ]
+      },
+      {
+        "name": "sym_to_string",
+        "signature": "sym_to_string(expr: Any) -> String",
+        "description": "Convert symbolic expression to string",
+        "examples": [
+          "sym_to_string(expr)"
+        ]
+      },
+      {
+        "name": "sym_var",
+        "signature": "sym_var(name: String) -> Any",
+        "description": "Create a variable symbolic expression",
+        "examples": [
+          "sym_var(\"x\")"
+        ]
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@
   category: "Language Design",
   document-type: "Technical Specification",
   abstract: none,
+  book-cover: false,
   body,
 ) = {
   set document(
@@ -121,7 +122,7 @@
 
   // Document title
 
-  v(0.5cm)
+  v(if book-cover { 4cm } else { 0.5cm })
 
   text(
     font: "Inter",
@@ -134,7 +135,7 @@
 
   text(
     font: "Inter",
-    size: 28pt,
+    size: if book-cover { 42pt } else { 28pt },
     weight: "bold",
     fill: graphite,
   )[#title]
@@ -206,6 +207,7 @@
 
   // Main document content
 
+  if book-cover { pagebreak() }
   body
 }
 
@@ -219,6 +221,7 @@
   category: "Language Design",
   document-type: "Technical Specification",
   abstract: none,
+  book-cover: false,
   body,
 ) = context {
   if target() == "html" {
@@ -239,14 +242,20 @@
         #html.elem("title", title)
         #html.elem("link", attrs: (rel: "icon", href: "favicon.ico"))
         #html.elem("style", read("spec.css"))
+        #html.elem("script", read("theme.js"))
       ]
       #html.elem("body")[
         #html.elem("header", attrs: (class: "spec-cover"))[
           #html.elem("div", attrs: (class: "spec-masthead"))[
             #html.elem("a", attrs: (class: "spec-home-logo", href: "index.html", "aria-label": "Mufi-Lang specifications homepage"))[
-              #image("assets/logo-light.svg", alt: "Mufi-Lang")
+              #html.elem("span", attrs: (class: "brand-light"))[#image("assets/logo-light.svg", alt: "Mufi-Lang")]
+              #html.elem("span", attrs: (class: "brand-dark"))[#image("assets/logo-dark.svg", alt: "Mufi-Lang")]
             ]
             #html.elem("span", document-type)
+            #html.elem("button", attrs: (
+              class: "theme-toggle", type: "button", "aria-label": "Dark mode",
+              "aria-pressed": "false", title: "Toggle dark mode", hidden: "",
+            ))[#html.elem("span", attrs: ("aria-hidden": "true"))[]]
           ]
           #html.elem("a", attrs: (class: "spec-back-link", href: "index.html"))[
             #html.elem("span", attrs: ("aria-hidden": "true"))[←]
@@ -287,6 +296,7 @@
       category: category,
       document-type: document-type,
       abstract: abstract,
+      book-cover: book-cover,
       body,
     )
   }
