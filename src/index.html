@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mufi Specifications</title>
+  <title>Mufi Documentation Library</title>
   <link rel="icon" href="favicon.ico">
   <script>$theme_script</script>
   <style>
@@ -24,8 +24,93 @@ $stylesheet
     }
 
     .home-header img { inline-size: 7rem; block-size: auto; }
-    .home-title { margin-block: clamp(2rem, 6vw, 4rem) 0.65rem; letter-spacing: -0.035em; }
-    .home-intro { margin-block: 0 2rem; color: var(--muted); }
+    .home-title {
+      max-inline-size: 16ch;
+      margin-block: clamp(2.2rem, 7vw, 4.2rem) 0.75rem;
+      font: 500 clamp(2.5rem, 7vw, 4.6rem)/0.97 var(--library-serif);
+      letter-spacing: -0.045em;
+    }
+    .home-intro { max-inline-size: 52ch; margin-block: 0 1.6rem; color: var(--muted); }
+
+    body {
+      --library-serif: "Libertinus Serif", Georgia, serif;
+      --shelf-wall: #eaf0e9;
+      --shelf-edge: #c2d0c4;
+    }
+    [data-theme="dark"] body {
+      --shelf-wall: #1b2926;
+      --shelf-edge: #425b50;
+    }
+    .library-section-title {
+      margin: 0 0 0.9rem;
+      font: 500 clamp(1.65rem, 4vw, 2.25rem)/1.12 var(--library-serif);
+      color: var(--graphite);
+      letter-spacing: -0.02em;
+    }
+    .featured { margin-block: 2.8rem 3.2rem; }
+    .bookshelf {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1rem, 4vw, 3rem);
+    }
+    .featured-book { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+    .book-display {
+      display: grid;
+      place-items: end center;
+      padding: clamp(1.3rem, 4.5vw, 2.6rem) 0.8rem 0.9rem;
+      border-radius: 0.35rem 0.35rem 0 0;
+      border-bottom: 0.48rem solid var(--shelf-edge);
+      background: radial-gradient(ellipse at 50% 105%, #0002, transparent 60%), var(--shelf-wall);
+    }
+    .book-cover {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      inline-size: min(66%, 11.75rem);
+      min-inline-size: 8.25rem;
+      aspect-ratio: 0.74;
+      padding: 1.15rem 0.9rem 1.15rem 1.55rem;
+      border: 1px solid #dceee026;
+      border-radius: 0.14rem 0.43rem 0.43rem 0.14rem;
+      color: #f3f5e9;
+      text-decoration: none;
+      box-shadow: inset 0.65rem 0 #0003, inset 0.8rem 0 #ffffff16,
+        0.4rem 0.45rem 0 -0.11rem #e0dfd1, 0.8rem 1rem 1.4rem #11221f40;
+    }
+    .book-cover-guide { background: linear-gradient(150deg, #36725c, #173b32 72%); }
+    .book-cover-reference { background: linear-gradient(150deg, #3a5866, #233642 72%); }
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0.65rem 0.55rem 0.65rem 1.1rem;
+      border-block: 1px solid #edf3d45c;
+      pointer-events: none;
+    }
+    .book-cover h3 {
+      margin: 0;
+      font: 500 clamp(1.35rem, 3.1vw, 1.95rem)/1.04 var(--library-serif);
+      letter-spacing: -0.035em;
+    }
+    a.book-cover:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+    .book-details { padding-block-start: 0.85rem; }
+    .book-details p { margin: 0.2rem 0 0.8rem; color: var(--muted); }
+    .book-details .feature-label { margin: 0; color: var(--forest); font-weight: 650; }
+    .book-details .feature-primary { border-color: var(--forest); }
+    .catalog-shelf {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+      gap: 1rem 1.6rem;
+      border-top: 1px solid var(--border);
+    }
+    .catalog-shelf:last-child { border-bottom: 1px solid var(--border); }
+    .catalog-shelf h3 { margin: 1.15rem 0 0; color: var(--forest); font-size: 0.95rem; }
+    .search-list { margin: 0; padding: 0; list-style: none; }
+    .search-list li { padding-block: 0.85rem; border-bottom: 1px solid var(--border); }
+    .search-list p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.875rem; }
+    .search-list a { font-weight: 600; overflow-wrap: anywhere; }
+    .search-list .result-download { font-weight: 400; margin-inline-start: 0.7rem; }
 
     .spec-filters:not([hidden]) {
       display: grid;
@@ -85,15 +170,15 @@ $stylesheet
       padding-block: 1.3rem;
       border-top: 1px solid var(--border);
     }
-    .spec-list { border-bottom: 1px solid var(--border); }
-    .spec-listing h2 {
+    .spec-listing:first-child { border-top: 0; }
+    .spec-listing h4 {
       margin: 0.25rem 0;
       color: var(--graphite);
       font-size: clamp(1.15rem, 3vw, 1.4rem);
       letter-spacing: -0.015em;
     }
-    .spec-listing h2 a { color: inherit; text-decoration: none; }
-    .spec-listing h2 a:hover { color: var(--forest); text-decoration: underline; }
+    .spec-listing h4 a { color: inherit; text-decoration: none; }
+    .spec-listing h4 a:hover { color: var(--forest); text-decoration: underline; }
     .spec-listing p { margin-block: 0; }
     .spec-id, .spec-details { color: var(--muted); font-size: 0.875rem; }
     .spec-id {
@@ -118,7 +203,13 @@ $stylesheet
     .spec-actions a:hover { border-color: var(--forest); background: var(--tint); }
 
     @media (max-width: 38rem) {
-      .spec-filters:not([hidden]), .spec-listing:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+      .spec-filters:not([hidden]), .spec-listing:not([hidden]), .catalog-shelf { grid-template-columns: minmax(0, 1fr); }
+      .catalog-shelf { gap: 0; }
+      .bookshelf { gap: 1rem; }
+      .book-cover { min-inline-size: 0; inline-size: min(88%, 10rem); padding-inline: 1.13rem 0.55rem; }
+      .book-cover::after { inset-inline-start: 0.92rem; }
+      .book-cover h3 { font-size: clamp(1rem, 4.8vw, 1.5rem); }
+      .book-details .spec-actions { align-items: flex-start; flex-direction: column; }
       .spec-filters select {
         border-inline-start: 0;
         border-top: 1px solid var(--border);
@@ -136,52 +227,97 @@ $stylesheet
     <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden><span aria-hidden="true"></span></button>
   </header>
   <main>
-    <h1 class="home-title">Specifications</h1>
-    <p class="home-intro">Language and virtual machine reference for Mufi-Lang.</p>
-    <div class="spec-filters" id="spec-filters" role="search" aria-label="Find specifications" hidden>
+    <h1 class="home-title">Mufi Documentation Library</h1>
+    <p class="home-intro">Learn Mufi, look up library functions, and browse the language and virtual machine specifications.</p>
+    <div class="spec-filters" id="spec-filters" role="search" aria-label="Search the library" hidden>
       <div class="spec-search-field">
-        <input id="spec-search" type="search" aria-label="Search specifications" placeholder="Search specifications">
+        <input id="spec-search" type="search" aria-label="Search the library" placeholder="Search titles, sections, and functions">
       </div>
       <select id="spec-category" aria-label="Filter by category">
         <option value="">All categories</option>
 $categories
       </select>
     </div>
-    <p id="spec-results" class="spec-results" role="status" hidden></p>
-    <ul class="spec-list">
+    <section id="search-view" aria-label="Search results" hidden>
+      <p id="spec-results" class="spec-results" role="status"></p>
+      <ol id="search-list" class="search-list"></ol>
+    </section>
+    <div id="browse-view">
+      <section class="featured" aria-labelledby="shelf-title">
+        <h2 id="shelf-title" class="library-section-title">On the reading shelf</h2>
+        <div class="bookshelf">
+$featured
+        </div>
+      </section>
+      <section aria-labelledby="catalog-title">
+        <h2 id="catalog-title" class="library-section-title">Specification catalog</h2>
 $specs
-    </ul>
+      </section>
+    </div>
   </main>
+  <script id="library-index" type="application/json">$search_index</script>
   <script>
     const filters = document.getElementById("spec-filters");
     const search = document.getElementById("spec-search");
     const category = document.getElementById("spec-category");
     const results = document.getElementById("spec-results");
-    const specs = Array.from(document.querySelectorAll(".spec-listing"), card => ({
-      card,
-      category: card.dataset.category,
-      searchText: card.dataset.search.toLowerCase(),
-    }));
+    const list = document.getElementById("search-list");
+    const searchView = document.getElementById("search-view");
+    const browseView = document.getElementById("browse-view");
+    const records = JSON.parse(document.getElementById("library-index").textContent);
+    const normalize = value => value.toLowerCase().trim();
 
     function applyFilters() {
-      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      const selectedCategory = category.value;
-      let visible = 0;
-      for (const spec of specs) {
-        const matchesCategory = !selectedCategory || spec.category === selectedCategory;
-        const matchesSearch = terms.every(term => spec.searchText.includes(term));
-        spec.card.hidden = !(matchesCategory && matchesSearch);
-        if (!spec.card.hidden) visible += 1;
+      const query = normalize(search.value);
+      const terms = query.split(/\s+/).filter(Boolean);
+      const selected = category.value;
+      const searching = Boolean(query || selected);
+      searchView.hidden = !searching;
+      browseView.hidden = searching;
+      if (!searching) return;
+
+      const matches = [];
+      for (const record of records) {
+        if (selected && record.category !== selected) continue;
+        if (!query && record.kind !== "Document") continue;
+        const title = normalize(record.title);
+        const haystack = normalize([record.title, record.detail, record.category, record.keywords].join(" "));
+        if (!terms.every(term => haystack.includes(term))) continue;
+        const name = title.split("(")[0];
+        const score = name === query ? 3 : title.startsWith(query) ? 2 : title.includes(query) ? 1 : 0;
+        matches.push({record, score});
       }
-      results.textContent = visible === 0
-        ? "No specifications match your search."
-        : "Showing " + visible + " of " + specs.length + " specifications.";
+      matches.sort((a, b) => b.score - a.score);
+      const limit = 60;
+      list.replaceChildren(...matches.slice(0, limit).map(({record}) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = record.href;
+        link.textContent = record.title;
+        const detail = document.createElement("p");
+        detail.textContent = record.kind + " · " + (record.detail || record.category);
+        if (record.pdf) {
+          const download = document.createElement("a");
+          download.href = record.pdf;
+          download.download = "";
+          download.className = "result-download";
+          download.textContent = "Download PDF";
+          download.setAttribute("aria-label", "Download " + record.title + " PDF");
+          detail.append(download);
+        }
+        item.append(link, detail);
+        return item;
+      }));
+      results.textContent = matches.length === 0
+        ? "No matches. Try a different term or category."
+        : matches.length > limit
+          ? "Showing " + limit + " of " + matches.length + " results. Narrow your search for more specific matches."
+          : matches.length + (matches.length === 1 ? " result" : " results");
     }
 
     search.addEventListener("input", applyFilters);
     category.addEventListener("change", applyFilters);
     filters.hidden = false;
-    results.hidden = false;
     applyFilters();
   </script>
 </body>

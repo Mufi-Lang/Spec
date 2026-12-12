@@ -12,12 +12,18 @@
 
 #let inventory = json("stdlib-inventory.json")
 #let optional = json("stdlib-optional.json")
-#let signatures(entries) = table(
+#let signature(module, entry) = context if target() == "html" {
+  html.elem("span", attrs: (id: "api-" + module + "-" + entry.name), raw(entry.signature))
+} else {
+  raw(entry.signature)
+}
+
+#let signatures(module, entries) = table(
   columns: (1.4fr, 1.35fr),
   inset: 5pt,
   table.header([*Signature*], [*Behavior and registry example*]),
   ..entries.map(entry => (
-    raw(entry.signature),
+    signature(module, entry),
     if entry.examples.len() == 0 { entry.description } else [
       #entry.description
       #linebreak()
@@ -25,7 +31,7 @@
     ],
   )).flatten(),
 )
-#let module-reference(name) = signatures(inventory.modules.at(name))
+#let module-reference(name) = signatures(name, inventory.modules.at(name))
 
 #outline(title: [Contents], depth: 2)
 
@@ -223,14 +229,14 @@ The source has a separate time registration entry point. The ordinary
 full-library initialization does not call it. Match units when measuring
 durations.
 
-#signatures(optional.time)
+#signatures("time", optional.time)
 
 == filesystem
 
 Registration depends on the build's `enable_fs` flag. These functions
 take paths and can change files or directories.
 
-#signatures(optional.filesystem)
+#signatures("filesystem", optional.filesystem)
 
 == network
 
@@ -238,4 +244,4 @@ Registration depends on the build's `enable_net` flag. This group contains
 HTTP helpers and URL utilities. It is not a named built-in in the pinned
 module registry.
 
-#signatures(optional.network)
+#signatures("network", optional.network)

@@ -5,6 +5,8 @@ import argparse
 from base64 import b64encode
 from dataclasses import dataclass
 from html import escape
+from html.parser import HTMLParser
+from itertools import groupby
 import json
 from pathlib import Path
 import re
@@ -86,36 +88,112 @@ def update_index(readme, specs):
     return "\n".join([before + START, "", *lines, "", END + after])
 
 
-def render_homepage(specs, output):
-    entries = []
+class DocumentAnchors(HTMLParser):
+    """Collect the headings and API signatures with links in an HTML export."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.entries = []
+        self.heading = None
+        self.active = None
+        self.feed(source)
+
+    def handle_starttag(self, tag, pairs):
+        anchor = dict(pairs).get("id")
+        if tag in ("h2", "h3", "h4"):
+            self.active = (tag, anchor, [])
+        elif tag == "span" and anchor and anchor.startswith("api-"):
+            self.active = (tag, anchor, [])
+
+    def handle_data(self, data):
+        if self.active:
+            self.active[2].append(data)
+
+    def handle_endtag(self, tag):
+        if not self.active or tag != self.active[0]:
+            return
+        _, anchor, parts = self.active
+        self.active = None
+        title = " ".join("".join(parts).split())
+        if tag == "h2":
+            self.heading = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", title)
+        if anchor and title:
+            kind = "API" if tag == "span" else "Section"
+            title = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", title) if kind == "Section" else title
+            self.entries.append((anchor, title, kind, self.heading))
+
+
+def search_entries(specs, output):
+    records = []
     for spec in specs:
-        title = escape(spec.title)
-        subtitle = f"<p>{escape(spec.subtitle)}</p>" if spec.subtitle else ""
-        details = " · ".join(map(escape, (spec.category, f"v{spec.version}", spec.status)))
-        html_file = f"{spec.id}.html"
-        pdf_file = f"{spec.id}.pdf"
+        file = f"{spec.id}.html"
+        path = output / file
+        if not path.is_file():
+            continue
+        pdf = f"{spec.id}.pdf"
+        records.append(dict(title=spec.title, detail=spec.subtitle, kind="Document",
+                            href=file, category=spec.category, keywords=f"{spec.id} {spec.status}",
+                            pdf=pdf if (output / pdf).is_file() else None))
+        for anchor, title, kind, section in DocumentAnchors(path.read_text(encoding="utf-8")).entries:
+            detail = spec.title
+            if kind == "API" and section:
+                detail = f"{section} · {detail}"
+            records.append(dict(title=title, detail=detail, kind=kind,
+                                href=f"{file}#{quote(anchor)}", category=spec.category, keywords=spec.id))
+    return records
+
+
+def featured_documents(specs, records, output):
+    by_id = {spec.id: spec for spec in specs}
+    features = (
+        ("MUFI-GUIDE-001", "Start here", "Start reading", "Getting started"),
+        ("MUFI-STD-001", "Look something up", "Read online", None),
+    )
+    cards = []
+    for doc_id, label, action, section in features:
+        spec = by_id.get(doc_id)
+        if spec is None:
+            continue
+        html_file = f"{doc_id}.html"
+        pdf_file = f"{doc_id}.pdf"
         links = []
-        heading = title
+        cover = f'<h3>{escape(spec.title)}</h3>'
+        cover_style = "guide" if action == "Start reading" else "reference"
+        cover_class = f"book-cover book-cover-{cover_style}"
         if (output / html_file).is_file():
-            heading = f'<a href="{html_file}">{title}</a>'
-            links.append(f'<a href="{html_file}" aria-label="Read {title} online">Read online</a>')
+            main_href = next(
+                (record["href"] for record in records
+                 if record["href"].startswith(html_file + "#")
+                 and record["kind"] == "Section" and record["title"] == section),
+                html_file,
+            )
+            cover = f'<a class="{cover_class}" href="{escape(main_href)}">{cover}</a>'
+            links.append(f'<a class="feature-primary" href="{escape(main_href)}">{action}</a>')
+        else:
+            cover = f'<div class="{cover_class}">{cover}</div>'
         if (output / pdf_file).is_file():
-            links.append(f'<a href="{pdf_file}" download aria-label="Download {title} PDF">Download PDF</a>')
-        actions = (
-            f'<div class="spec-actions">{" ".join(links)}</div>'
-            if links else '<p class="spec-details">No exports available.</p>'
-        )
-        category = escape(spec.category)
-        search_text = escape(" ".join((spec.id, spec.title, spec.subtitle, spec.category, spec.status)))
-        entries.append(f"""<li class="spec-listing" data-category="{category}" data-search="{search_text}">
-          <div>
-            <p class="spec-id">{spec.id}</p>
-            <h2>{heading}</h2>
-            {subtitle}
-            <p class="spec-details">{details}</p>
-          </div>
-          {actions}
-        </li>""")
+            links.append(f'<a href="{pdf_file}" download>Download PDF</a>')
+        cards.append(f"""
+          <article class="featured-book">
+            <div class="book-display">{cover}</div>
+            <div class="book-details">
+              <p class="feature-label">{label}</p>
+              <p>{escape(spec.subtitle)}</p>
+              <div class="spec-actions">{" ".join(links)}</div>
+              </div>
+          </article>""")
+    return "".join(cards)
+
+
+def render_homepage(specs, output):
+    records = search_entries(specs, output)
+    shelves = []
+    featured_ids = {"MUFI-GUIDE-001", "MUFI-STD-001"}
+    for category, group in groupby((spec for spec in specs if spec.id not in featured_ids),
+                                    key=lambda spec: spec.category):
+        entries = [render_spec(spec, output) for spec in group]
+        shelves.append(f'<section class="catalog-shelf"><h3>{escape(category)}</h3>'
+                       f'<ul class="spec-list">{"".join(entries)}</ul></section>')
     template = Template((ROOT / "src/index.html").read_text(encoding="utf-8"))
     stylesheet = (ROOT / "src/spec.css").read_text(encoding="utf-8")
     logo = b64encode((ROOT / "src/assets/logo-light.svg").read_bytes()).decode("ascii")
@@ -127,9 +205,37 @@ def render_homepage(specs, output):
         for category in categories if category
     )
     return template.substitute(
-        specs="\n".join(entries), categories=options, stylesheet=stylesheet, logo=logo,
+        specs="\n".join(shelves), categories=options, stylesheet=stylesheet, logo=logo,
         dark_logo=dark_logo, theme_script=theme_script,
+        featured=featured_documents(specs, records, output),
+        search_index=json.dumps(records, ensure_ascii=False).replace("<", "\\u003c"),
     )
+
+
+def render_spec(spec, output):
+    title = escape(spec.title)
+    subtitle = f"<p>{escape(spec.subtitle)}</p>" if spec.subtitle else ""
+    html_file = f"{spec.id}.html"
+    pdf_file = f"{spec.id}.pdf"
+    links = []
+    heading = title
+    if (output / html_file).is_file():
+        heading = f'<a href="{html_file}">{title}</a>'
+        links.append(f'<a href="{html_file}" aria-label="Read {title} online">Read online</a>')
+    if (output / pdf_file).is_file():
+        links.append(f'<a href="{pdf_file}" download aria-label="Download {title} PDF">Download PDF</a>')
+    actions = (
+        f'<div class="spec-actions">{" ".join(links)}</div>'
+        if links else '<p class="spec-details">No exports available.</p>'
+    )
+    return f"""<li class="spec-listing">
+          <div>
+            <p class="spec-id">{spec.id} · {escape(spec.version)} · {escape(spec.status)}</p>
+            <h4>{heading}</h4>
+            {subtitle}
+          </div>
+          {actions}
+        </li>"""
 
 
 def main():

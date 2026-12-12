@@ -213,3 +213,6 @@ table tr:first-child:has(> td:nth-child(2) > strong) > td {
 }
 
 .spec-entry-label { color: var(--forest); font-weight: 700; }
+
+[id^="api-"] { scroll-margin-block-start: 1rem; }
+[id^="api-"]:target { background: var(--tint); outline: 2px solid var(--forest); }
