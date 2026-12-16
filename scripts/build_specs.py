@@ -266,6 +266,7 @@ def main():
                             cwd=ROOT, check=True,
                         )
             shutil.copyfile(ROOT / "src/assets/favicon.ico", output / "favicon.ico")
+            shutil.copytree(ROOT / "src/runner", output / "runner", dirs_exist_ok=True)
             homepage = output / "index.html"
             homepage.write_text(render_homepage(specs, output), encoding="utf-8")
             print(f"Homepage: {homepage}")

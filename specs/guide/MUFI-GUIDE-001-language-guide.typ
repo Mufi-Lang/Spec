@@ -22,6 +22,14 @@
   }
 }
 
+#let example-file(name, body) = context if target() == "html" {
+  html.elem("div", attrs: (id: "example-file-" + name), body)
+} else { body }
+
+#let example-import(name, body) = context if target() == "html" {
+  html.elem("div", attrs: ("data-example-import": name), body)
+} else { body }
+
 #heading(numbering: none, outlined: false)[Before you begin]
 
 This guide assumes you have used a terminal. No prior Mufi experience is
@@ -487,17 +495,21 @@ Save the first block as `totals.mufi` and the second as `main.mufi` beside it.
 `pub` marks the function that the second file explicitly imports. The
 helper inside the source file is called by the exported function.
 
+#example-file("totals.mufi")[
 ```mufi
 fun fee() { return 2; }
 pub fun price(quantity, unitPrice) {
   return quantity * unitPrice + fee();
 }
 ```
+]
 
+#example-import("totals.mufi")[
 ```mufi
 from "totals.mufi" import price;
 print price(3, 5); // 17
 ```
+]
 
 Run `mufiz -r main.mufi`. MufiZ resolves the quoted path relative to the
 importing file first. The pinned implementation's visibility and repeated
@@ -600,6 +612,7 @@ Save this as `report.mufi`. The function processes scores once. It updates
 cutoff. Keep a separate count so the program can handle an empty input
 without dividing by zero.
 
+#example-file("report.mufi")[
 ```mufi
 pub fun summarize(scores, cutoff) {
   var count = 0;
@@ -615,6 +628,7 @@ pub fun summarize(scores, cutoff) {
   return #{count: count, passed: passed, average: average};
 }
 ```
+]
 
 The returned dictionary names each result. That keeps the caller independent
 of the order in which the function computes the values.
@@ -624,6 +638,7 @@ of the order in which the function computes the values.
 Save the following as `main.mufi` alongside `report.mufi` and run
 `mufiz -r main.mufi`.
 
+#example-import("report.mufi")[
 ```mufi
 from "report.mufi" import summarize;
 var summary = summarize([60, 75, 90], 70);
@@ -636,6 +651,7 @@ print empty["count"];           // 0
 print empty["passed"];          // 0
 print empty["average"] == 0.0; // true
 ```
+]
 
 The first call adds `60 + 75 + 90` and divides `225` by three.
 Only `75` and `90` meet the cutoff. The second call never enters the loop.

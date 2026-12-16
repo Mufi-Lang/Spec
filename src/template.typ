@@ -243,6 +243,7 @@
         #html.elem("link", attrs: (rel: "icon", href: "favicon.ico"))
         #html.elem("style", read("spec.css"))
         #html.elem("script", read("theme.js"))
+        #html.elem("script", attrs: (type: "module", src: "runner/examples.mjs"), [])
       ]
       #html.elem("body")[
         #html.elem("header", attrs: (class: "spec-cover"))[
